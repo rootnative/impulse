@@ -10,7 +10,7 @@ const config: Config = {
   title: 'Impulse',
   tagline:
     'Declarative gesture primitives for React Native on iOS, Android, and web (partial)',
-  url: 'https://rootnative.github.io',
+  url: 'https://rootnative.org',
   baseUrl,
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
@@ -111,7 +111,7 @@ const config: Config = {
           position: 'left',
         },
         {
-          href: 'https://rootnative.github.io/impulse/example/',
+          href: 'https://rootnative.org/impulse/example/',
           label: 'Example',
           position: 'right',
         },
@@ -134,7 +134,7 @@ const config: Config = {
           items: [
             {
               label: 'Example app',
-              href: 'https://rootnative.github.io/impulse/example/',
+              href: 'https://rootnative.org/impulse/example/',
             },
             {
               label: 'GitHub',

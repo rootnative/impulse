@@ -8,8 +8,8 @@ Status: 0.0.0-alpha.3. Eight intents ship. A device sweep on an Android
 emulator and an iOS simulator drove every intent. It proves mechanics, not
 feel, so every default below is still a design intention.
 
-Docs: https://rootnative.github.io/impulse/
-Full: https://rootnative.github.io/impulse/llms-full.txt
+Docs: https://rootnative.org/impulse/
+Full: https://rootnative.org/impulse/llms-full.txt
 Source: https://github.com/rootnative/impulse
 
 ## Install
@@ -19,8 +19,8 @@ simulator and an emulator, no physical device). Web partial: useTap,
 useDoubleTap, useLongPress, useDrag checked under a mouse in a desktop
 browser; usePan, useSwipe, usePinch, useRotate not checked; no automated web
 test. Web needs react-dom and react-native-web. Electron, macOS, Windows: not
-tested. Details: https://rootnative.github.io/impulse/installation#platforms
-and https://rootnative.github.io/impulse/web
+tested. Details: https://rootnative.org/impulse/installation#platforms
+and https://rootnative.org/impulse/web
 
 npm install @rootnative/impulse
 

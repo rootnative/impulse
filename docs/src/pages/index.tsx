@@ -463,7 +463,7 @@ function Boundary() {
             <h3 className={styles.boundaryTitle}>Inertia</h3>
             <p className={styles.boundaryText}>
               Animates.{' '}
-              <Link href="https://rootnative.github.io/inertia/">
+              <Link href="https://rootnative.org/inertia/">
                 @rootnative/inertia
               </Link>{' '}
               is the other half of the pair. Impulse will never require an

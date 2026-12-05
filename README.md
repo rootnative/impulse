@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://rootnative.github.io/impulse/">
+  <a href="https://rootnative.org/impulse/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/brand/impulse-mark-dark.svg" />
       <img src="assets/brand/impulse-mark.png" alt="Impulse logo" width="112" height="112" />
@@ -25,15 +25,15 @@
 </p>
 
 <p align="center">
-  <a href="https://rootnative.github.io/impulse/example/"><b>Open the live demo</b></a>
+  <a href="https://rootnative.org/impulse/example/"><b>Open the live demo</b></a>
   ·
   <a href="#-try-it">Try it</a>
   ·
   <a href="#-quick-start">Quick start</a>
   ·
-  <a href="https://rootnative.github.io/impulse/introduction/">Documentation</a>
+  <a href="https://rootnative.org/impulse/introduction/">Documentation</a>
   ·
-  <a href="https://rootnative.github.io/impulse/llms-full.txt">LLM docs</a>
+  <a href="https://rootnative.org/impulse/llms-full.txt">LLM docs</a>
 </p>
 
 <p align="center">
@@ -69,14 +69,14 @@
 
 | Hook | What it reports | Web |
 | --- | --- | --- |
-| [`useTap`](https://rootnative.github.io/impulse/use-tap/) | A single tap, and `isActive` for the pressed state | Works under a mouse |
-| [`useDoubleTap`](https://rootnative.github.io/impulse/use-double-tap/) | Two taps, paired with a single tap | Works under a mouse |
-| [`useLongPress`](https://rootnative.github.io/impulse/use-long-press/) | A press held past a duration, while the finger is down | Works under a mouse |
-| [`useDrag`](https://rootnative.github.io/impulse/use-drag/) | An `x` and a `y` that follow the finger, with bounds and elastic | Works under a mouse |
-| [`usePan`](https://rootnative.github.io/impulse/use-pan/) | The movement of each frame. Your screen owns the position. | Not checked |
-| [`useSwipe`](https://rootnative.github.io/impulse/use-swipe/) | A pan judged at release: which way, and how hard | Not checked |
-| [`usePinch`](https://rootnative.github.io/impulse/use-pinch/) | A two-finger pinch that owns its scale | Not checked |
-| [`useRotate`](https://rootnative.github.io/impulse/use-rotate/) | A two-finger rotation that owns its angle, in degrees | Not checked |
+| [`useTap`](https://rootnative.org/impulse/use-tap/) | A single tap, and `isActive` for the pressed state | Works under a mouse |
+| [`useDoubleTap`](https://rootnative.org/impulse/use-double-tap/) | Two taps, paired with a single tap | Works under a mouse |
+| [`useLongPress`](https://rootnative.org/impulse/use-long-press/) | A press held past a duration, while the finger is down | Works under a mouse |
+| [`useDrag`](https://rootnative.org/impulse/use-drag/) | An `x` and a `y` that follow the finger, with bounds and elastic | Works under a mouse |
+| [`usePan`](https://rootnative.org/impulse/use-pan/) | The movement of each frame. Your screen owns the position. | Not checked |
+| [`useSwipe`](https://rootnative.org/impulse/use-swipe/) | A pan judged at release: which way, and how hard | Not checked |
+| [`usePinch`](https://rootnative.org/impulse/use-pinch/) | A two-finger pinch that owns its scale | Not checked |
+| [`useRotate`](https://rootnative.org/impulse/use-rotate/) | A two-finger rotation that owns its angle, in degrees | Not checked |
 | `useHover`, `useEdgeSwipe` | Designed, not written | — |
 
 ## 📱 Try it
@@ -96,7 +96,7 @@
   </tr>
   <tr>
     <td align="center">
-      <a href="https://rootnative.github.io/impulse/example/"><b>rootnative.github.io/impulse/example</b></a>
+      <a href="https://rootnative.org/impulse/example/"><b>rootnative.org/impulse/example</b></a>
       <br /><br />
       One screen for each intent.<br />
       You don't need an install or an account.
@@ -284,32 +284,32 @@ doesn't compose with an Impulse gesture.
 
 Each milestone gate needs a pass on real hardware. A test runner can't tell
 you if a horizontal drag inside a vertical `ScrollView` feels right. Read the
-[roadmap](https://rootnative.github.io/impulse/roadmap/) for the detail.
+[roadmap](https://rootnative.org/impulse/roadmap/) for the detail.
 
 ## 🤖 Docs for AI agents
 
 The package ships an [llms.txt](https://llmstxt.org/) file with the exact API
 of its version: `node_modules/@rootnative/impulse/llms.txt`. The docs site
-serves [llms.txt](https://rootnative.github.io/impulse/llms.txt), an overview,
-and [llms-full.txt](https://rootnative.github.io/impulse/llms-full.txt), the
+serves [llms.txt](https://rootnative.org/impulse/llms.txt), an overview,
+and [llms-full.txt](https://rootnative.org/impulse/llms-full.txt), the
 full API reference. The
-[AI agents page](https://rootnative.github.io/impulse/ai/) explains the two
+[AI agents page](https://rootnative.org/impulse/ai/) explains the two
 files.
 
 ## 📚 Documentation
 
 | Page | Read it to |
 | --- | --- |
-| [Introduction](https://rootnative.github.io/impulse/introduction/) | Learn what Impulse does differently from raw RNGH |
-| [Installation](https://rootnative.github.io/impulse/installation/) | Install the peers, add the root view, and see the status of each platform |
-| [Composition](https://rootnative.github.io/impulse/composition/) | Combine gestures with `useGestures` in race, simultaneous, or exclusive mode |
-| [Coexistence](https://rootnative.github.io/impulse/coexistence/) | Choose between `alongside`, `blocks`, and `deferTo` next to a scroll view |
-| [Threads and callbacks](https://rootnative.github.io/impulse/threads/) | Learn which callbacks are worklets and which run on the JS thread |
-| [Raw gestures](https://rootnative.github.io/impulse/raw-gestures/) | Use `useRawGesture` when no intent fits |
-| [RNGH interop](https://rootnative.github.io/impulse/gesture-handler/) | Use an RNGH primitive through `@rootnative/impulse/gesture-handler` |
-| [Web behaviour](https://rootnative.github.io/impulse/web/) | See what each intent does in a browser, and what nobody has checked |
-| [Testing](https://rootnative.github.io/impulse/testing/) | Test gestures in Jest with the preset |
-| [Roadmap](https://rootnative.github.io/impulse/roadmap/) | See each milestone and its gate |
+| [Introduction](https://rootnative.org/impulse/introduction/) | Learn what Impulse does differently from raw RNGH |
+| [Installation](https://rootnative.org/impulse/installation/) | Install the peers, add the root view, and see the status of each platform |
+| [Composition](https://rootnative.org/impulse/composition/) | Combine gestures with `useGestures` in race, simultaneous, or exclusive mode |
+| [Coexistence](https://rootnative.org/impulse/coexistence/) | Choose between `alongside`, `blocks`, and `deferTo` next to a scroll view |
+| [Threads and callbacks](https://rootnative.org/impulse/threads/) | Learn which callbacks are worklets and which run on the JS thread |
+| [Raw gestures](https://rootnative.org/impulse/raw-gestures/) | Use `useRawGesture` when no intent fits |
+| [RNGH interop](https://rootnative.org/impulse/gesture-handler/) | Use an RNGH primitive through `@rootnative/impulse/gesture-handler` |
+| [Web behaviour](https://rootnative.org/impulse/web/) | See what each intent does in a browser, and what nobody has checked |
+| [Testing](https://rootnative.org/impulse/testing/) | Test gestures in Jest with the preset |
+| [Roadmap](https://rootnative.org/impulse/roadmap/) | See each milestone and its gate |
 
 ## 🧰 Tech stack
 

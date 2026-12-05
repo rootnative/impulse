@@ -135,7 +135,7 @@ function buildLlmsFull() {
     "> this file from docs/docs. Don't edit it by hand.",
     '',
     '> Source: https://github.com/rootnative/impulse',
-    '> Site:   https://rootnative.github.io/impulse/',
+    '> Site:   https://rootnative.org/impulse/',
     '',
     '---',
     '',

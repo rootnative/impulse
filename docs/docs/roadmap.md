@@ -71,7 +71,7 @@ has a feel result.
 ### 3 — The Inertia bridge
 
 `@rootnative/impulse/inertia` adapts a release payload into the release
-transitions of [`@rootnative/inertia`](https://rootnative.github.io/inertia/).
+transitions of [`@rootnative/inertia`](https://rootnative.org/inertia/).
 
 It will be an **optional** subpath. Impulse will never require an animation
 library. That is the reason it is a separate package.

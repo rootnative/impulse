@@ -20,11 +20,11 @@ Declarative gesture primitives for React Native, built as a thin wrapper around 
 npx expo install @rootnative/impulse react-native-gesture-handler react-native-reanimated react-native-worklets
 ```
 
-In an Expo app, `npx expo install` picks the peer versions that match your SDK, and `babel-preset-expo` adds the worklets Babel plugin. You don't change Babel. In a bare React Native app, install the four packages with your package manager. Add `react-native-worklets/plugin` as the last Babel plugin. Then run `npx pod-install` for iOS. See [Installation](https://rootnative.github.io/impulse/installation/).
+In an Expo app, `npx expo install` picks the peer versions that match your SDK, and `babel-preset-expo` adds the worklets Babel plugin. You don't change Babel. In a bare React Native app, install the four packages with your package manager. Add `react-native-worklets/plugin` as the last Babel plugin. Then run `npx pod-install` for iOS. See [Installation](https://rootnative.org/impulse/installation/).
 
 **Peer dependencies:** `react >=19.3.0`, `react-native >=0.88.0 <0.89.0`, `react-native-gesture-handler >=3.3.0 <4.0.0`, `react-native-reanimated >=4.7.0 <4.8.0`, `react-native-worklets >=0.13.0 <0.14.0`. This is the Expo SDK 58 band; an Expo SDK 57 app uses `0.0.0-alpha.1`.
 
-**Platforms:** iOS and Android are supported (alpha). Web is partial: `useTap`, `useDoubleTap`, `useLongPress`, and `useDrag` work under a mouse in a desktop browser, and the other four intents aren't checked. Web needs `react-dom` and `react-native-web`. Electron, macOS, and Windows are not tested. See [Platforms](https://rootnative.github.io/impulse/installation#platforms).
+**Platforms:** iOS and Android are supported (alpha). Web is partial: `useTap`, `useDoubleTap`, `useLongPress`, and `useDrag` work under a mouse in a desktop browser, and the other four intents aren't checked. Web needs `react-dom` and `react-native-web`. Electron, macOS, and Windows are not tested. See [Platforms](https://rootnative.org/impulse/installation#platforms).
 
 Wrap your app in `<GestureHandlerRootView>`. Without it a gesture never fires. In development on iOS and Android, RNGH 3 throws an error that names the root view. On web and in a release build, nothing happens and nothing logs.
 
@@ -138,7 +138,7 @@ const hold = useLongPress({
 | Option | Default | Note |
 | --- | --- | --- |
 | `minDuration` | `500` ms | RNGH's own default, restated. Below about 200 ms you can't tell it from a held tap. |
-| `maxDistance` | `10` points | RNGH's own default. RNGH documents it as a bound on the **wait**, not the hold. On the web, a move past it during a hold cancels the press. Native isn't checked. See [`maxDistance` differs by platform](https://rootnative.github.io/impulse/use-long-press#maxdistance-differs-by-platform). |
+| `maxDistance` | `10` points | RNGH's own default. RNGH documents it as a bound on the **wait**, not the hold. On the web, a move past it during a hold cancels the press. Native isn't checked. See [`maxDistance` differs by platform](https://rootnative.org/impulse/use-long-press#maxdistance-differs-by-platform). |
 
 **Hold, then drag.** RNGH has no "activate after this one activates" relation, so it is two gestures and a gate. Run them `alongside` each other. Let the worklets of the drag read `hold.isActive`. Raise the `threshold` of the drag too, or the drag activates before the press does.
 
@@ -362,11 +362,11 @@ Render a component that holds a `<GestureDetector>` inside `<GestureHandlerRootV
 
 ## Documentation
 
-**[rootnative.github.io/impulse](https://rootnative.github.io/impulse/)**: installation, a page per intent hook, composition, coexistence, threads and callbacks, and the [web behaviour](https://rootnative.github.io/impulse/web) of each intent. The example app runs in a browser at [/impulse/example/](https://rootnative.github.io/impulse/example/).
+**[rootnative.org/impulse](https://rootnative.org/impulse/)**: installation, a page per intent hook, composition, coexistence, threads and callbacks, and the [web behaviour](https://rootnative.org/impulse/web) of each intent. The example app runs in a browser at [/impulse/example/](https://rootnative.org/impulse/example/).
 
 The [repository README](https://github.com/rootnative/impulse) carries the design principles, the boundary with `@rootnative/inertia`, and the roadmap.
 
-An agent reads `node_modules/@rootnative/impulse/llms.txt` for the exact API of the installed version, or [`llms-full.txt`](https://rootnative.github.io/impulse/llms-full.txt) for the full reference.
+An agent reads `node_modules/@rootnative/impulse/llms.txt` for the exact API of the installed version, or [`llms-full.txt`](https://rootnative.org/impulse/llms-full.txt) for the full reference.
 
 ## Licence
 

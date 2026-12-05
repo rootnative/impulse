@@ -4,7 +4,7 @@
 > this file from docs/docs. Don't edit it by hand.
 
 > Source: https://github.com/rootnative/impulse
-> Site:   https://rootnative.github.io/impulse/
+> Site:   https://rootnative.org/impulse/
 
 ---
 # Impulse
@@ -168,7 +168,7 @@ Impulse is **general-purpose**. It isn't built for, owned by, or coupled to
 any consumer, including the other `@rootnative` packages. The `@rootnative`
 scope is a publishing namespace and nothing more.
 
-[`@rootnative/inertia`](https://rootnative.github.io/inertia/) is the animation
+[`@rootnative/inertia`](https://rootnative.org/inertia/) is the animation
 half of the pair: Impulse detects, Inertia animates. A bridge subpath is
 planned and not built. Impulse will never require an animation library.
 
@@ -3032,7 +3032,7 @@ has a feel result.
 ### 3 — The Inertia bridge
 
 `@rootnative/impulse/inertia` adapts a release payload into the release
-transitions of [`@rootnative/inertia`](https://rootnative.github.io/inertia/).
+transitions of [`@rootnative/inertia`](https://rootnative.org/inertia/).
 
 It will be an **optional** subpath. Impulse will never require an animation
 library. That is the reason it is a separate package.
