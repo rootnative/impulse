@@ -15,6 +15,7 @@ All notable changes to `@rootnative/impulse` are documented here. The format fol
 ### Documentation
 
 - **The pinch page says which gesture moves the content when a pan and a pinch share a view.** The pan follows the midpoint of the fingers, and the pinch's `focal` is the same point. If the pinch moves the content with `focal`, set `pointers: 1` on the pan, or the content moves twice.
+- **The web page has a recipe for a mouse wheel and a trackpad pinch.** `usePinch` sees neither, so a desktop browser with only a trackpad couldn't zoom. The recipe is a short web-only hook that reads each `wheel` event and zooms about the pointer, with the same `min` and `max` as the pinch. The `usePinch` screen of the example app runs it.
 
 ## [0.0.0-alpha.3] - 2026-11-22
 

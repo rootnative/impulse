@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { useRef, useState } from 'react'
+import { StyleSheet, Text, View, type HostInstance } from 'react-native'
 import {
   GestureDetector,
   useGestures,
@@ -12,6 +12,7 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated'
 import { ScreenShell } from './ScreenShell'
+import { useWheelZoom } from './useWheelZoom'
 
 /**
  * `usePinch`, and the three questions a test runner cannot answer:
@@ -69,10 +70,18 @@ export function PinchScreen({ onBack }: { onBack: () => void }) {
       </Text>
       <PinchAndPan />
 
+      <Text style={styles.heading}>Zoom with the wheel</Text>
       <Text style={styles.note}>
-        Accessibility: both panels are reachable by touch only. A real viewer
-        would pair them with zoom-in, zoom-out and reset controls that write the
-        same shared value.
+        On the web, a mouse wheel and a trackpad pinch zoom this canvas about
+        the pointer. It is the recipe on the web docs page. On iOS and Android,
+        it is a pinch zoom that stays in place from one pinch to the next.
+      </Text>
+      <WheelZoomCanvas />
+
+      <Text style={styles.note}>
+        Accessibility: all three panels are reachable by touch only. A real
+        viewer would pair them with zoom-in, zoom-out and reset controls that
+        write the same shared value.
       </Text>
     </ScreenShell>
   )
@@ -178,6 +187,81 @@ function PinchAndPan() {
 
 const SPRING = { damping: 18, stiffness: 180 } as const
 
+/**
+ * The web recipe for a mouse wheel and a trackpad pinch, on a canvas that
+ * keeps its own offset.
+ *
+ * The `focal` transform of `ZoomViewer` is exact for one gesture only. A
+ * wheel zoom is many steps, and the pointer moves between them, so that
+ * transform would jump. Here each step keeps the point under the pointer or
+ * the fingers where it is.
+ */
+function WheelZoomCanvas() {
+  const [readout, setReadout] = useState('1.00x')
+  const surface = useRef<HostInstance>(null)
+  const offsetX = useSharedValue(0)
+  const offsetY = useSharedValue(0)
+  // The scale before this step, so each step zooms by its own change.
+  const lastScale = useSharedValue(1)
+
+  const pinch = usePinch({
+    min: MIN_SCALE,
+    max: MAX_SCALE,
+    onUpdate: (event) => {
+      'worklet'
+      const from = lastScale.value
+      offsetX.value = zoomAbout(offsetX.value, event.focal.x, from, event.scale)
+      offsetY.value = zoomAbout(offsetY.value, event.focal.y, from, event.scale)
+      lastScale.value = event.scale
+    },
+    onPinchEnd: (event) => setReadout(`${event.scale.toFixed(2)}x`),
+  })
+
+  useWheelZoom(surface, ({ factor, x, y }) => {
+    const from = pinch.scale.value
+    const to = Math.min(MAX_SCALE, Math.max(MIN_SCALE, from * factor))
+    offsetX.value = zoomAbout(offsetX.value, x, from, to)
+    offsetY.value = zoomAbout(offsetY.value, y, from, to)
+    pinch.scale.value = to
+    lastScale.value = to
+    setReadout(`${to.toFixed(2)}x`)
+  })
+
+  const contentStyle = useAnimatedStyle(() => ({
+    transform: [
+      { translateX: offsetX.value },
+      { translateY: offsetY.value },
+      { scale: pinch.scale.value },
+    ],
+  }))
+
+  return (
+    <View style={styles.viewport}>
+      <GestureDetector gesture={pinch.gesture}>
+        <View ref={surface} style={styles.canvasSurface}>
+          <Animated.View style={[styles.canvasContent, contentStyle]}>
+            <View style={styles.plate}>
+              {GRID.map((cell) => (
+                <View key={cell} style={styles.cell} />
+              ))}
+            </View>
+          </Animated.View>
+        </View>
+      </GestureDetector>
+      <Text style={styles.readout}>{readout}</Text>
+    </View>
+  )
+}
+
+/**
+ * The offset that keeps `point` still while the scale goes from `from` to
+ * `to`.
+ */
+function zoomAbout(offset: number, point: number, from: number, to: number) {
+  'worklet'
+  return point - (point - offset) * (to / from)
+}
+
 /** Nine cells, so the focal point has something to be measured against. */
 const GRID = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 
@@ -208,6 +292,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
+  },
+  canvasSurface: {
+    width: VIEWPORT,
+    height: VIEWPORT,
+    borderRadius: 20,
+    backgroundColor: '#f3f4f6',
+    overflow: 'hidden',
+  },
+  canvasContent: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    transformOrigin: 'top left',
   },
   plate: {
     width: 150,

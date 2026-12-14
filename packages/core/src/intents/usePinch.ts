@@ -293,8 +293,9 @@ function clamp(
  * **Web.** RNGH recognizes pinch from pointer events, so it needs two
  * pointers — a touchscreen or a device that reports them. A trackpad's pinch
  * arrives as a `wheel` event with `ctrlKey`, which is not a pointer pair and
- * never reaches this hook, so a desktop browser with a trackpad alone cannot
- * zoom. Give it a control that sets `scale` directly, which the
+ * never reaches this hook. A mouse wheel doesn't either. The web page of the
+ * docs has a recipe: a short web-only hook that turns both into steps of
+ * `scale`. Also give the view a control that sets `scale` directly, which the
  * accessibility fallback needs anyway. The browser's own page zoom is
  * unaffected either way.
  *

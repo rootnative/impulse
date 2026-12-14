@@ -192,10 +192,11 @@ RNGH recognizes pinch from pointer events, so it needs **two pointers**: a
 touchscreen, or a device that reports them.
 
 A trackpad's pinch arrives as a `wheel` event with `ctrlKey`. That is not a
-pointer pair, so it never reaches this hook. A desktop browser with only a
-trackpad can't zoom. Give it a control that writes `scale` directly. The
-accessibility fallback needs that control anyway. The browser's own page zoom
-is unaffected in both cases.
+pointer pair, so it never reaches this hook. A mouse wheel doesn't either. A
+short web-only hook can turn both into steps of `scale`: see [Zoom with a wheel
+or a trackpad](/web#zoom-with-a-wheel-or-a-trackpad). Also give the view a
+control that writes `scale` directly. The accessibility fallback needs that
+control anyway. The browser's own page zoom is unaffected in both cases.
 
 ## Accessibility
 
