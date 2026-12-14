@@ -25,7 +25,7 @@ node_modules/@rootnative/impulse/llms.txt
 
 **That copy is the exact API of the version in the project.** Use it instead
 of anything hosted. This site describes the last release, and that may not be
-the version an app installed. During alpha those differ often.
+the version an app installed.
 
 The package also ships its own `src`, so an agent can read the real
 implementation instead of inferring it.

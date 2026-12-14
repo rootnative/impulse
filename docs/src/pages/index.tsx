@@ -107,8 +107,8 @@ function Hero() {
             </Link>
           </div>
           <CopyCommand />
-          <p className={styles.alphaNote}>
-            Alpha. Eight intents ship today — <code>useTap</code>,{' '}
+          <p className={styles.statusNote}>
+            Eight intents ship today — <code>useTap</code>,{' '}
             <code>useDoubleTap</code>, <code>useLongPress</code>,{' '}
             <code>useDrag</code>, <code>usePan</code>, <code>useSwipe</code>,{' '}
             <code>usePinch</code>, and <code>useRotate</code>.{' '}

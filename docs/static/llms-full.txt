@@ -21,7 +21,7 @@ are checked in a browser. Electron, macOS, and Windows are not tested. See
 You write a gesture as an intent. You don't assemble it from a builder chain,
 a `useMemo`, a ref, and hand-written translation maths.
 
-> **WARNING — Alpha — eight intents ship today**
+> **NOTE — Eight intents ship today**
 >
 > [`useTap`](/use-tap), [`useDoubleTap`](/use-double-tap),
 > [`useLongPress`](/use-long-press), [`useDrag`](/use-drag), [`usePan`](/use-pan),
@@ -178,8 +178,8 @@ we checked on each platform.
 
 | Platform | Status |
 | --- | --- |
-| iOS | **Supported (alpha).** An XCUITest sweep on an iOS simulator drove every intent. No physical device ran it. |
-| Android | **Supported (alpha).** An injected-touch sweep on an Android emulator drove every intent. No physical device ran it. |
+| iOS | **Supported.** An XCUITest sweep on an iOS simulator drove every intent. No physical device ran it. |
+| Android | **Supported.** An injected-touch sweep on an Android emulator drove every intent. No physical device ran it. |
 | Web | **Partial.** `useTap`, `useDoubleTap`, `useLongPress`, and `useDrag` work under a mouse in a desktop browser. `usePan`, `useSwipe`, `usePinch`, and `useRotate` aren't checked. No automated test covers web. |
 | macOS, Windows | **Not tested.** |
 | Electron | **Not tested.** Expo has no Electron target. |
@@ -3161,7 +3161,7 @@ node_modules/@rootnative/impulse/llms.txt
 
 **That copy is the exact API of the version in the project.** Use it instead
 of anything hosted. This site describes the last release, and that may not be
-the version an app installed. During alpha those differ often.
+the version an app installed.
 
 The package also ships its own `src`, so an agent can read the real
 implementation instead of inferring it.

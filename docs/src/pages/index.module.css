@@ -750,8 +750,8 @@
   }
 }
 
-/* ===== Alpha note ===== */
-.alphaNote {
+/* ===== Status note ===== */
+.statusNote {
   margin: 1.25rem 0 0;
   max-width: 52ch;
   font-size: 0.85rem;
@@ -759,7 +759,7 @@
   color: var(--impulse-fg-subtle);
 }
 
-.alphaNote code {
+.statusNote code {
   background: var(--impulse-surface-muted);
   border: 1px solid var(--impulse-border);
   padding: 0.05rem 0.3rem;
@@ -810,7 +810,7 @@
 }
 
 @media (max-width: 640px) {
-  .alphaNote {
+  .statusNote {
     margin-left: auto;
     margin-right: auto;
   }
