@@ -254,6 +254,36 @@ export interface UseSwipeResult extends IntentResult<LegacyPanGesture> {
   readonly y: SharedValue<number>
 }
 
+// Keep this above `pickDirection`. The worklets Babel plugin makes each worklet
+// a `const` and reads the worklets it calls when the module loads. A worklet
+// defined below its caller throws at import on the web, and is `undefined` on
+// a native build that turns `const` into `var`.
+
+/**
+ * The sign of the way a release commits along one axis, or `0` for a release
+ * that does not commit.
+ *
+ * A release that travelled `commitDistance` goes the way the finger travelled.
+ * A release that commits on speed alone goes the way the finger was moving
+ * when it lifted: a short drag to the right and a fast flick back to the left
+ * is a left swipe, even though the finger lifted right of where it started.
+ */
+function commitSign(
+  translation: number,
+  velocity: number,
+  commitDistance: number,
+  commitSpeed: number,
+): number {
+  'worklet'
+  if (Math.abs(translation) >= commitDistance) {
+    return Math.sign(translation)
+  }
+  if (Math.abs(velocity) >= commitSpeed) {
+    return Math.sign(velocity)
+  }
+  return 0
+}
+
 /**
  * Decide which direction a release commits to, or `null` for one that does
  * not.
@@ -307,31 +337,6 @@ function pickDirection(
     return allowDown ? 'down' : null
   }
   return null
-}
-
-/**
- * The sign of the way a release commits along one axis, or `0` for a release
- * that does not commit.
- *
- * A release that travelled `commitDistance` goes the way the finger travelled.
- * A release that commits on speed alone goes the way the finger was moving
- * when it lifted: a short drag to the right and a fast flick back to the left
- * is a left swipe, even though the finger lifted right of where it started.
- */
-function commitSign(
-  translation: number,
-  velocity: number,
-  commitDistance: number,
-  commitSpeed: number,
-): number {
-  'worklet'
-  if (Math.abs(translation) >= commitDistance) {
-    return Math.sign(translation)
-  }
-  if (Math.abs(velocity) >= commitSpeed) {
-    return Math.sign(velocity)
-  }
-  return 0
 }
 
 /**
