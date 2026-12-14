@@ -188,8 +188,6 @@ const pan = useMemo(
   () =>
     Gesture.Pan()
       .activeOffsetX([-10, 10])
-      .failOffsetY([-5, 5])
-      .requireExternalGestureToFail(scrollRef)
       .onStart(() => {
         start.value = x.value
       })
@@ -207,14 +205,14 @@ const pan = useMemo(
 // Impulse
 const drag = useDrag({
   axis: 'x',
-  deferTo: scrollRef,
   onDragEnd: (e) => commit(e.translation.x > 100),
 })
 ```
 
 `drag.x` is a shared value that keeps its position across gestures, so the
-`start.value` step is gone. `deferTo` names the relation by what it does. The
-step to the JS thread is the job of Impulse, not yours.
+`start.value` step is gone. `axis: 'x'` sets a horizontal threshold, so the
+list still scrolls and the drag needs no relation. The step to the JS thread
+is the job of Impulse, not yours.
 
 ## 🧭 How it works
 

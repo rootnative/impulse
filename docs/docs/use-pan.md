@@ -135,9 +135,10 @@ The device sweep of 2026-09-20 drove `usePan` on both platforms. It proved
 :::danger A threshold doesn't decide who wins a contested touch
 
 It decides who moves **first**. Say which gesture the touch belongs to as
-well: `deferTo` for a pan that is the fallback, `blocks` for a pan that is the
-foreground control, `alongside` for a pan that shares the touch with a pinch.
-See [Coexistence](/coexistence).
+well: `blocks` for a pan that is the foreground control, `alongside` for a pan
+that shares the touch with a pinch. A pan on one axis inside a scroll view
+needs no relation. Don't use `deferTo` with a scroll view: the pan never
+starts. See [Coexistence](/coexistence).
 
 :::
 

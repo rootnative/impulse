@@ -59,7 +59,7 @@ It is easy to read this option as a filter. It isn't one.
 | --- | --- | --- |
 | all horizontal | directional on x | Yes, with no relation declared |
 | all vertical | directional on y | Yes, against a horizontal pager |
-| mixed | radial | No. Declare `deferTo` or `blocks` |
+| mixed | radial | No. Declare `blocks` |
 
 ```tsx
 // The list still scrolls: vertical movement never reaches the x offset.

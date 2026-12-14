@@ -26,7 +26,7 @@ function sameContents<T>(a: readonly T[], b: readonly T[]): boolean {
  * array is almost always written inline:
  *
  * ```tsx
- * useDrag({ axis: 'y', deferTo: [scrollRef, pagerRef] })
+ * useDrag({ axis: 'both', blocks: [scrollRef, pagerRef] })
  * ```
  *
  * That literal is a new array on every render. Used directly as a gesture

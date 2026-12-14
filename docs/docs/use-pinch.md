@@ -139,8 +139,8 @@ the next gesture starts.
 
 ## There are no activation criteria
 
-There is nothing to set. RNGH's pinch takes the touch as soon as a second
-finger moves, and it exposes no threshold, so Impulse has none to pass on.
+There is nothing to set. RNGH's pinch exposes no threshold, so Impulse has
+none to pass on.
 
 :::danger A pinch can't be separated from a pan by a threshold
 
@@ -156,6 +156,19 @@ a scroll view, or a gesture from another library. See
 [Coexistence](/coexistence).
 
 :::
+
+## On Android, a scroll view can take the touch first
+
+On Android, RNGH starts a pinch only after the distance between the fingers
+changes by the touch slop, about 8 dp. A scroll view starts after about the
+same vertical movement of one finger. When a finger moves up or down before
+the pinch starts, the scroll view can take the touch. It scrolls, and RNGH
+cancels the pinch.
+
+An emulator check showed both cases. A spread with the fingers above each
+other scrolled the page. The same spread with the fingers side by side zoomed.
+Put a pinch where the page doesn't scroll, such as a full-screen viewer. iOS
+isn't checked.
 
 ## A pan next to a pinch moves with the midpoint of the fingers
 

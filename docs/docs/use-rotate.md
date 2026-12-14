@@ -149,8 +149,7 @@ animation vocabulary.
 
 ## There are no activation criteria
 
-There is nothing to set. RNGH's rotation takes the touch as soon as two fingers
-turn, and it exposes no threshold.
+There is nothing to set. RNGH's rotation exposes no threshold.
 
 :::danger A rotation and a pinch can't be separated by a threshold
 
@@ -165,6 +164,19 @@ const { gesture } = useGestures([rotate, pinch], { mode: 'simultaneous' })
 See [Coexistence](/coexistence).
 
 :::
+
+## On Android, a scroll view can take the touch first
+
+On Android, RNGH starts a rotation only after the fingers turn by 5°. With
+the fingers 180 dp apart, that is about 8 dp of movement for each finger. A
+scroll view starts after about the same vertical movement of one finger. When
+a finger moves up or down before the rotation starts, the scroll view can take
+the touch. It scrolls, and RNGH cancels the rotation.
+
+An emulator check showed both cases. A turn that started with the fingers side
+by side scrolled the page. A turn that started with the fingers above each
+other rotated. Put a rotation where the page doesn't scroll. iOS isn't
+checked.
 
 ## The cancel path
 

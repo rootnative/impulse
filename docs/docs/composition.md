@@ -92,7 +92,7 @@ the member hooks.
 
 ```tsx
 // Right. The relation sits on the member that has it.
-const drag = useDrag({ axis: 'y', deferTo: scrollRef })
+const drag = useDrag({ axis: 'both', blocks: scrollRef })
 const { gesture } = useGestures([tap, drag], { mode: 'simultaneous' })
 ```
 

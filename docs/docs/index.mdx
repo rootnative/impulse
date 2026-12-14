@@ -48,8 +48,8 @@ traps wrong in its own way.
 
 ## The same drag, twice
 
-A horizontal drag that must let a vertical scroll view win. This is the case
-that apps get wrong most often.
+A horizontal drag inside a vertical scroll view. This is the case that apps
+get wrong most often.
 
 ```tsx
 // RNGH today
@@ -60,8 +60,6 @@ const pan = useMemo(
   () =>
     Gesture.Pan()
       .activeOffsetX([-10, 10])
-      .failOffsetY([-5, 5])
-      .requireExternalGestureToFail(scrollRef)
       .onStart(() => {
         start.value = x.value
       })
@@ -79,32 +77,16 @@ const pan = useMemo(
 // Impulse
 const drag = useDrag({
   axis: 'x',
-  deferTo: scrollRef,
   onDragEnd: (e) => commit(e.translation.x > 100),
 })
 ```
 
-:::info Two sharp edges Impulse doesn't absorb yet
-
-`scrollRef` needs an `as unknown as GestureReference` cast in both snippets.
-RNGH types a relation target as a ref to a component *type*. `ref={}` doesn't
-produce that type, so a real `ScrollView` ref doesn't satisfy it. Impulse
-copies RNGH's type exactly, so the mismatch stays visible. A wider type would
-hide it, and would stop catching upstream drift. This is a known gap, not a
-decision.
-
-`scrollRef` must also come from RNGH's `LegacyScrollView`, not from React
-Native's `ScrollView` or from RNGH 3's `ScrollView`. RNGH resolves
-a relation through `ref.current?.handlerTag`. It drops a ref that has no tag,
-and it doesn't warn. Impulse warns in development when it catches this. See
-[Coexistence](/coexistence).
-
-:::
-
 `drag.x` is a shared value that accumulates across gestures, so the
-`start.value` step is gone. [`deferTo`](/coexistence) is the relation, named
-for what happens rather than for the method it calls. The
-[`scheduleOnRN` boundary](/threads) is Impulse's job, not yours.
+`start.value` step is gone. `axis: 'x'` sets a horizontal threshold. Vertical
+movement never reaches it, so the list still scrolls, and the drag needs no
+relation. See [Coexistence](/coexistence) for a gesture that moves in any
+direction. The [`scheduleOnRN` boundary](/threads) is Impulse's job, not
+yours.
 
 ## What Impulse does differently
 

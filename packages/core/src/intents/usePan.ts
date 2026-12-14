@@ -234,9 +234,10 @@ export interface UsePanResult extends IntentResult<LegacyPanGesture> {
  *
  * **Coexistence.** A threshold decides who moves first; it does not decide
  * who wins a contested touch. Say which gesture the touch belongs to as well
- * — `deferTo` for a pan that is the fallback, `blocks` for one that is the
- * foreground affordance, `alongside` for a pan that shares the touch with a
- * pinch.
+ * — `blocks` for a pan that is the foreground affordance, `alongside` for a
+ * pan that shares the touch with a pinch. Don't use `deferTo` with a scroll
+ * view: a scroll view doesn't fail while the finger is down, so the pan never
+ * starts.
  *
  * **Web.** RNGH recognizes pan from pointer events, so a mouse drag behaves
  * the same as a touch drag and `velocity` is reported in the same units. A

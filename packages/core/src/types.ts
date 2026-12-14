@@ -123,8 +123,9 @@ export interface CoexistenceOptions {
    * The named gesture wins. This one activates only after that one fails.
    * Maps to `requireExternalGestureToFail`.
    *
-   * Use it when this gesture is the fallback — a horizontal drag that should
-   * start only once the vertical scroll has declined the touch.
+   * Use it when this gesture is the fallback — a tap that waits for a double
+   * tap of a parent view. Don't use it with a scroll view: a scroll view
+   * doesn't fail while the finger is down, so this gesture never starts.
    */
   deferTo?: GestureReferences
 }

@@ -337,9 +337,11 @@ function clamp(
  * is unmeasured.
  *
  * **Coexistence.** A threshold decides who moves first; it does not decide
- * who wins a contested touch. For a drag inside a scroll view, say which one
- * the touch belongs to as well — `deferTo: scrollRef` for a drag that is the
- * fallback, `blocks: listRef` for one that is the foreground affordance.
+ * who wins a contested touch. On one axis inside a scroll view, the touch is
+ * not contested and no relation is needed. With `axis: 'both'`, set
+ * `blocks: scrollRef` so the drag wins on its own view. Don't use `deferTo`
+ * with a scroll view: a scroll view doesn't fail while the finger is down, so
+ * the drag never starts.
  *
  * **Web.** RNGH recognizes pan from pointer events, so a mouse drag behaves
  * the same as a touch drag and `velocity` is reported in the same units. A

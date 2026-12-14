@@ -25,7 +25,7 @@ export type RawGestureResult<G extends GestureType> = BuiltGesture<G>
  * const fling = useRawGesture(
  *   () => Gesture.Fling().direction(Directions.RIGHT).onEnd(onFling),
  *   [onFling],
- *   { deferTo: scrollRef },
+ *   { alongside: scrollRef },
  * )
  *
  * <GestureDetector gesture={fling.gesture}>…</GestureDetector>

@@ -104,9 +104,11 @@ is the screen for that check.
 
 :::danger A threshold doesn't decide who wins a contested touch
 
-It decides who moves **first**. For a drag inside a scroll view, say which one
-the touch belongs to as well: `deferTo` for a drag that is the fallback,
-`blocks` for a drag that is the foreground control.
+It decides who moves **first**. On one axis, the touch isn't contested:
+vertical movement never reaches a horizontal threshold, so the list still
+scrolls. With `axis: 'both'`, the threshold is radial and competes with the
+scroll for each touch. Set `blocks: scrollRef`, so the drag wins on its own
+view. Don't use `deferTo` with a scroll view: the drag never starts.
 
 And the scroll view must be RNGH's `LegacyScrollView`, or RNGH drops the
 relation. Impulse warns in development when it catches this. See

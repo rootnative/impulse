@@ -166,7 +166,7 @@ const style = useAnimatedStyle(() => ({
 
 `onDragEnd` carries `velocity` and `settled`, the nearest in-bounds point. So you can spring an elastic overshoot home without a second clamp. Impulse doesn't move it back itself. That is an animation. On the cancelled path the finger never lifted, so `velocity` describes the last movement, not a throw. Return to `settled` instead of a spring on it.
 
-**Coexistence.** A threshold decides who moves first, not who wins a contested touch. Say that too: `deferTo: scrollRef` for a drag that is the fallback, `blocks: listRef` for a drag that is the foreground control.
+**Coexistence.** A threshold decides who moves first, not who wins a contested touch. On one axis inside a scroll view, the touch isn't contested and no relation is needed. With `axis: 'both'`, set `blocks: scrollRef` so the drag wins on its own view. Don't use `deferTo` with a scroll view: a scroll view doesn't fail while the finger is down, so the drag never starts.
 
 #### `usePan`
 
@@ -218,7 +218,7 @@ const swipe = useSwipe({
 | `commitDistance` | `80` points | How far a release must have travelled to count. |
 | `commitSpeed` | `800` pt/s | How fast a release must be moving to count. The flick. Either test is enough on its own. |
 
-**`directions` is the coexistence setting, not only a filter.** An all-horizontal list gives the gesture a directional threshold on x, so a swipeable row lives inside a vertical list with no relation declared. An all-vertical list does the same on y. A mixed list has no axis to lock, so the threshold is radial and the swipe competes for every touch. Declare `deferTo` or `blocks` there.
+**`directions` is the coexistence setting, not only a filter.** An all-horizontal list gives the gesture a directional threshold on x, so a swipeable row lives inside a vertical list with no relation declared. An all-vertical list does the same on y. A mixed list has no axis to lock, so the threshold is radial and the swipe competes for every touch. Declare `blocks` there.
 
 `onSwipe` fires only for a release that counted, and the `direction` in its payload is never `null`. `onSwipeEnd` fires for every release of an activated swipe. That is how a view that followed the finger learns to go back. A cancelled gesture never commits.
 
@@ -300,12 +300,12 @@ RNGH exposes three external-gesture relations. Their names describe the mechanis
 ```tsx
 useRawGesture(build, deps, { alongside: pinchRef }) // both recognize at once
 useRawGesture(build, deps, { blocks: listRef })     // this gesture wins
-useRawGesture(build, deps, { deferTo: scrollRef })  // the other one wins
+useRawGesture(build, deps, { deferTo: tapRef })     // the other one wins
 ```
 
 You can set all three at once. They are independent relations, not a choice of one. The same gesture in two of them warns in development.
 
-**The ref has to belong to a gesture.** RNGH resolves a relation through `ref.current?.handlerTag`. It drops a ref that has no tag, and it doesn't warn. So `deferTo` on React Native's own `ScrollView`, or on RNGH 3's `ScrollView`, installs nothing, and the drag and the scroll keep competing for the touch. Import `LegacyScrollView` or `LegacyFlatList` from `@rootnative/impulse/gesture-handler` instead. The `ref` of another Impulse hook always carries a tag. Impulse warns once in development when it catches this, which is when the ref is filled before the gesture mounts. A target that mounts in a later commit stays silent.
+**The ref has to belong to a gesture.** RNGH resolves a relation through `ref.current?.handlerTag`. It drops a ref that has no tag, and it doesn't warn. So `blocks` on React Native's own `ScrollView`, or on RNGH 3's `ScrollView`, installs nothing, and the drag and the scroll keep competing for the touch. Import `LegacyScrollView` or `LegacyFlatList` from `@rootnative/impulse/gesture-handler` instead. The `ref` of another Impulse hook always carries a tag. Impulse warns once in development when it catches this, which is when the ref is filled before the gesture mounts. A target that mounts in a later commit stays silent.
 
 ### `useRawGesture` — the escape hatch
 
@@ -318,7 +318,7 @@ import { Directions, Gesture } from '@rootnative/impulse/gesture-handler'
 const fling = useRawGesture(
   () => Gesture.Fling().direction(Directions.RIGHT).onEnd(onFling),
   [onFling],
-  { deferTo: scrollRef },
+  { alongside: scrollRef },
 )
 ```
 

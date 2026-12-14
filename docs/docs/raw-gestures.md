@@ -16,7 +16,7 @@ import { Directions, Gesture } from '@rootnative/impulse/gesture-handler'
 const fling = useRawGesture(
   () => Gesture.Fling().direction(Directions.RIGHT).onEnd(onFling),
   [onFling],
-  { deferTo: scrollRef },
+  { alongside: scrollRef },
 )
 
 return (
@@ -56,12 +56,12 @@ that boundary, because they know what each callback means. This hook doesn't.
 ```tsx
 // Wrong.
 useRawGesture(
-  () => Gesture.Fling().requireExternalGestureToFail(scrollRef),
+  () => Gesture.Fling().simultaneousWithExternalGesture(scrollRef),
   [],
 )
 
 // Right.
-useRawGesture(() => Gesture.Fling(), [], { deferTo: scrollRef })
+useRawGesture(() => Gesture.Fling(), [], { alongside: scrollRef })
 ```
 
 Pass them in `options`. RNGH's relation methods append to the config of a

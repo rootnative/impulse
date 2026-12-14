@@ -12,7 +12,7 @@ doesn't own, most often the scroll view it lives inside.
 Every hook takes three options:
 
 ```tsx
-const drag = useDrag({ axis: 'y', deferTo: scrollRef })   // the scroll wins
+const tap = useTap({ deferTo: doubleTap.ref })            // the double tap wins
 const sheet = useDrag({ axis: 'y', blocks: listRef })     // the sheet wins
 const hold = useLongPress({ alongside: drag.ref })        // both recognize
 ```
@@ -38,13 +38,29 @@ If it is theirs, use `deferTo`.
 
 :::
 
+:::danger Don't use `deferTo` with a scroll view
+
+A scroll view doesn't fail while the finger is down. It finishes when the
+finger lifts. So a gesture that defers to a scroll view waits for the whole
+touch, and never starts. A check on an iOS simulator and an Android emulator
+shows this.
+
+A gesture on one axis needs no relation: set `axis` on `useDrag`, or
+`directions` on `useSwipe`. Vertical movement never reaches a horizontal
+threshold, so the list still scrolls. For a gesture that moves in any
+direction, use `blocks: scrollRef`, so your gesture wins on its own view.
+
+:::
+
 ## Choosing
 
 | You want | Option |
 | --- | --- |
-| A horizontal row drag inside a vertical list | `deferTo: listRef` |
+| A horizontal row drag inside a vertical list | No relation: `axis: 'x'` on `useDrag`, or `directions: ['left', 'right']` on `useSwipe` |
+| A drag or a swipe in any direction inside a list | `blocks: listRef` |
 | A bottom sheet that takes the drag before the list behind it | `blocks: listRef` |
 | A long press and a drag on one card | `alongside: drag.ref` |
+| A tap that waits for a double tap of a parent view | `deferTo: doubleTap.ref` |
 
 ## All three at once
 
@@ -52,8 +68,8 @@ They are independent relations, not a choice of one. Setting two is legal:
 
 ```tsx
 const drag = useDrag({
-  axis: 'x',
-  deferTo: scrollRef,
+  axis: 'both',
+  blocks: scrollRef,
   alongside: pinchRef,
 })
 ```
@@ -91,7 +107,7 @@ This doesn't affect relations, because RNGH resolves them later.
 Every option takes a reference or an array of them:
 
 ```tsx
-const drag = useDrag({ axis: 'y', deferTo: [scrollRef, pagerRef] })
+const drag = useDrag({ axis: 'both', blocks: [scrollRef, pagerRef] })
 ```
 
 Write the array inline. Impulse compares its contents, not its identity, so a
@@ -119,7 +135,7 @@ until then. It stays quiet for a ref that is still empty. See
 import { ScrollView, type ScrollViewInstance } from 'react-native'
 
 const scrollRef = useRef<ScrollViewInstance>(null)
-const drag = useDrag({ axis: 'x', deferTo: scrollRef })
+const drag = useDrag({ axis: 'both', blocks: scrollRef })
 ```
 
 Use RNGH's `LegacyScrollView` instead. Its wrapper puts the tag on the ref:
@@ -129,7 +145,7 @@ Use RNGH's `LegacyScrollView` instead. Its wrapper puts the tag on the ref:
 import { LegacyScrollView } from '@rootnative/impulse/gesture-handler'
 
 const scrollRef = useRef<LegacyScrollView>(null)
-const drag = useDrag({ axis: 'x', deferTo: scrollRef })
+const drag = useDrag({ axis: 'both', blocks: scrollRef })
 ```
 
 Don't use the `ScrollView` of the same subpath. That is RNGH 3's
@@ -182,8 +198,8 @@ import { LegacyScrollView } from '@rootnative/impulse/gesture-handler'
 const scrollRef = useRef<LegacyScrollView>(null)
 
 const drag = useDrag({
-  axis: 'x',
-  deferTo: scrollRef as unknown as GestureReference,
+  axis: 'both',
+  blocks: scrollRef as unknown as GestureReference,
 })
 ```
 

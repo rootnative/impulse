@@ -16,6 +16,8 @@ All notable changes to `@rootnative/impulse` are documented here. The format fol
 
 - **The pinch page says which gesture moves the content when a pan and a pinch share a view.** The pan follows the midpoint of the fingers, and the pinch's `focal` is the same point. If the pinch moves the content with `focal`, set `pointers: 1` on the pan, or the content moves twice.
 - **The web page has a recipe for a mouse wheel and a trackpad pinch.** `usePinch` sees neither, so a desktop browser with only a trackpad couldn't zoom. The recipe is a short web-only hook that reads each `wheel` event and zooms about the pointer, with the same `min` and `max` as the pinch. The `usePinch` screen of the example app runs it.
+- **The docs no longer pair `deferTo` with a scroll view.** A scroll view doesn't fail while the finger is down, so a gesture that defers to it never starts. The docs gave `deferTo: listRef` for a horizontal row drag in a vertical list, and that row didn't move on an iOS simulator or an Android emulator. A drag or a swipe on one axis needs no relation: vertical movement never reaches its threshold, so the list still scrolls. A gesture that moves in any direction takes `blocks`. The Coexistence page has a warning, and the doc comments of `deferTo`, `useDrag` and `usePan` say the same.
+- **The pinch and rotate pages say that on Android, a scroll view can take the touch first.** Gesture Handler starts a pinch after the touch slop, and a rotation after 5°. A scroll view starts after about the same vertical movement. So a finger that first moves up or down can scroll the page, and the pinch or rotation stops.
 
 ## [0.0.0-alpha.3] - 2026-11-22
 
