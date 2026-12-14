@@ -13,8 +13,9 @@ export function ScreenShell({
   onBack,
   // Opt out of the default ScrollView for a screen that owns its scrolling,
   // or for one whose gesture must not compete with an ancestor scroll view.
-  // A vertical drag inside this ScrollView is exactly the coexistence case
-  // `deferTo` exists for, so a screen demonstrating it should set `fill`.
+  // A relation can't name this ScrollView: React Native's has no handler tag.
+  // So a screen whose gesture needs one should set `fill` and own a
+  // `LegacyScrollView`.
   fill,
   children,
 }: {

@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native'
 // not Gesture Handler 3's. RNGH resolves every relation ref through
 // `ref.current?.handlerTag` and silently drops anything that has none, and
 // only the legacy wrapper puts a tag on the ref. Either other one would make
-// `deferTo` below a no-op and this screen would stop testing the thing it
+// `blocks` below a no-op and this screen would stop testing the thing it
 // exists to test.
 import { LegacyScrollView } from '@rootnative/impulse/gesture-handler'
 import {
@@ -79,8 +79,8 @@ export function SwipeScreen({ onBack }: { onBack: () => void }) {
         <Text style={styles.note}>
           A mixed directions list has no axis to lock, so the threshold is
           radial and this panel would fight the list for every touch. It
-          declares deferTo instead: the list wins, and the panel activates only
-          once the scroll has declined the touch.
+          declares blocks instead: the panel wins on the panel, and the list
+          wins everywhere else.
         </Text>
         <Compass scrollRef={scrollRef} />
 
@@ -175,8 +175,10 @@ function Card({
  * A panel that reports all four directions.
  *
  * No `directions` option, so every direction is allowed and the threshold is
- * radial — the case that needs a relation. `deferTo` on the screen's scroll
- * view is what keeps the list scrollable through it.
+ * radial — the case that needs a relation. `blocks` on the screen's scroll
+ * view gives the panel each touch that starts on it. `deferTo` would not work:
+ * a scroll view doesn't fail while the finger is down, so the panel would
+ * never start.
  */
 function Compass({
   scrollRef,
@@ -186,17 +188,13 @@ function Compass({
   const [last, setLast] = useState('—')
 
   const swipe = useSwipe({
-    // The 10-point activation threshold is the default; a radial one competes
-    // with the scroll for every touch, so raise it and let the list win the
-    // ambiguous ones.
-    threshold: 20,
     // The cast is upstream's, not this screen's. RNGH types a relation target
     // as a ref to a component *type*, which is not what `ref={}` ever
     // produces, so a real `ScrollView` ref does not satisfy it. Impulse
     // mirrors RNGH's type exactly and on purpose, so the mismatch shows up
     // here rather than being absorbed into a wider type that would stop
     // catching upstream drift. Recorded in Known gaps.
-    deferTo: scrollRef as unknown as GestureReference,
+    blocks: scrollRef as unknown as GestureReference,
     onSwipe: (event) =>
       setLast(`${event.direction} · ${Math.round(event.distance)} pt`),
     onSwipeEnd: (_event, { cancelled }) => {
