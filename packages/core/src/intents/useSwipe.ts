@@ -89,7 +89,9 @@ export interface SwipeEvent {
    * How far the finger moved since the swipe activated, signed and per axis.
    *
    * Measured from the activation point, so it does not include the
-   * `threshold` travel the finger spent before the swipe existed.
+   * `threshold` travel the finger spent before the swipe existed. It is zero,
+   * and so is `distance`, in `onBegin`, and in `onFinalize` for a touch that
+   * never activated.
    */
   readonly translation: Point
   /** Finger speed, in points per second, signed and per axis. */
@@ -460,16 +462,20 @@ export function useSwipe(options: UseSwipeOptions = {}): UseSwipeResult {
        * `direction` is passed in rather than derived here: it is decided once
        * per release, and a payload built for `onUpdate` has no release to
        * judge.
+       *
+       * `activated` is false before the swipe activates. `x` and `y` still
+       * hold the previous gesture's total then, so the payload reports zero.
        */
       const toSwipeEvent = (
         event:
           | GestureStateChangeEvent<PanGestureHandlerEventPayload>
           | GestureUpdateEvent<PanGestureHandlerEventPayload>,
         direction: SwipeDirection | null,
+        activated: boolean,
       ): SwipeEvent => {
         'worklet'
-        const translationX = x.value
-        const translationY = y.value
+        const translationX = activated ? x.value : 0
+        const translationY = activated ? y.value : 0
         const horizontal = Math.abs(translationX) >= Math.abs(translationY)
         return {
           direction,
@@ -485,7 +491,7 @@ export function useSwipe(options: UseSwipeOptions = {}): UseSwipeResult {
       const pan = Gesture.Pan()
         .onBegin((event) => {
           'worklet'
-          onBegin?.(toSwipeEvent(event, null))
+          onBegin?.(toSwipeEvent(event, null, false))
         })
         .onStart((event) => {
           'worklet'
@@ -499,7 +505,7 @@ export function useSwipe(options: UseSwipeOptions = {}): UseSwipeResult {
           'worklet'
           x.value = event.translationX - originX.value
           y.value = event.translationY - originY.value
-          onUpdate?.(toSwipeEvent(event, null))
+          onUpdate?.(toSwipeEvent(event, null, true))
         })
         .onEnd((event, success) => {
           'worklet'
@@ -524,7 +530,7 @@ export function useSwipe(options: UseSwipeOptions = {}): UseSwipeResult {
           if (direction !== null && hasSwipe) {
             scheduleOnRN(
               handleSwipe,
-              toSwipeEvent(event, direction) as CommittedSwipeEvent,
+              toSwipeEvent(event, direction, true) as CommittedSwipeEvent,
             )
           }
           // Fires on both endings, which is what a view that followed the
@@ -532,15 +538,18 @@ export function useSwipe(options: UseSwipeOptions = {}): UseSwipeResult {
           // view. RNGH reaches `onEnd` only from the ACTIVE state, so a touch
           // that never passed the threshold never gets here.
           if (hasSwipeEnd) {
-            scheduleOnRN(handleSwipeEnd, toSwipeEvent(event, direction), {
+            scheduleOnRN(handleSwipeEnd, toSwipeEvent(event, direction, true), {
               cancelled: !success,
             })
           }
         })
         .onFinalize((event, success) => {
           'worklet'
+          // Read before the clear: `isActive` is false inside `onFinalize` by
+          // contract, but the payload still needs to know if the swipe moved.
+          const activated = isActive.value
           isActive.value = false
-          onFinalize?.(toSwipeEvent(event, null), success)
+          onFinalize?.(toSwipeEvent(event, null, activated), success)
         })
 
       // The directional threshold the allowed directions imply. This is the

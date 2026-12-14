@@ -46,7 +46,8 @@ export interface PanEvent {
    * Measured from the activation point, not from touch-down, so it does not
    * include the `threshold` travel the finger spent before the pan existed.
    * It resets to zero at the start of every gesture — a pan reports movement
-   * and owns no position.
+   * and owns no position. It is zero in `onBegin`, and in `onFinalize` for a
+   * touch that never activated.
    */
   readonly translation: Point
   /**
@@ -305,6 +306,9 @@ export function usePan(options: UsePanOptions = {}): UsePanResult {
        * `change` is passed in rather than read off the event: only an update
        * event carries a delta at all, and the one RNGH computes counts the
        * threshold travel on the first frame.
+       *
+       * `activated` is false before the pan activates. `x` and `y` still hold
+       * the previous gesture's total then, so the payload reports zero.
        */
       const toPanEvent = (
         event:
@@ -312,10 +316,11 @@ export function usePan(options: UsePanOptions = {}): UsePanResult {
           | GestureUpdateEvent<PanGestureHandlerEventPayload>,
         changeX: number,
         changeY: number,
+        activated: boolean,
       ): PanEvent => {
         'worklet'
         return {
-          translation: { x: x.value, y: y.value },
+          translation: activated ? { x: x.value, y: y.value } : { x: 0, y: 0 },
           change: { x: changeX, y: changeY },
           velocity: { x: event.velocityX, y: event.velocityY },
           absolute: { x: event.absoluteX, y: event.absoluteY },
@@ -326,7 +331,7 @@ export function usePan(options: UsePanOptions = {}): UsePanResult {
       const pan = Gesture.Pan()
         .onBegin((event) => {
           'worklet'
-          onBegin?.(toPanEvent(event, 0, 0))
+          onBegin?.(toPanEvent(event, 0, 0, false))
         })
         .onStart((event) => {
           'worklet'
@@ -341,7 +346,7 @@ export function usePan(options: UsePanOptions = {}): UsePanResult {
           y.value = 0
           isActive.value = true
           if (hasPanStart) {
-            scheduleOnRN(handlePanStart, toPanEvent(event, 0, 0))
+            scheduleOnRN(handlePanStart, toPanEvent(event, 0, 0, true))
           }
         })
         .onUpdate((event) => {
@@ -354,7 +359,7 @@ export function usePan(options: UsePanOptions = {}): UsePanResult {
           lastY.value = nextY
           x.value = nextX
           y.value = nextY
-          onUpdate?.(toPanEvent(event, changeX, changeY))
+          onUpdate?.(toPanEvent(event, changeX, changeY, true))
         })
         .onEnd((event, success) => {
           'worklet'
@@ -363,15 +368,18 @@ export function usePan(options: UsePanOptions = {}): UsePanResult {
           // reaches `onEnd` only from the ACTIVE state, so a touch that never
           // passed the threshold goes to `onFinalize` and never gets here.
           if (hasPanEnd) {
-            scheduleOnRN(handlePanEnd, toPanEvent(event, 0, 0), {
+            scheduleOnRN(handlePanEnd, toPanEvent(event, 0, 0, true), {
               cancelled: !success,
             })
           }
         })
         .onFinalize((event, success) => {
           'worklet'
+          // Read before the clear: `isActive` is false inside `onFinalize` by
+          // contract, but the payload still needs to know if the pan moved.
+          const activated = isActive.value
           isActive.value = false
-          onFinalize?.(toPanEvent(event, 0, 0), success)
+          onFinalize?.(toPanEvent(event, 0, 0, activated), success)
         })
 
       // A directional threshold on a single axis, a radial one on both. The

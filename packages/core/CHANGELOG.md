@@ -9,6 +9,7 @@ All notable changes to `@rootnative/impulse` are documented here. The format fol
 ### Fixed
 
 - **`useSwipe` takes the direction of a flick from the velocity.** A release that commits on speed alone got its direction from the sign of the translation. So a short drag to the right and a fast flick back to the left committed as `'right'`, because the finger lifted right of where it started. Now it commits as `'left'`. A release that travels `commitDistance` still commits the way the finger travelled.
+- **`usePan` and `useSwipe` report no translation before the gesture activates.** In `onBegin`, and in `onFinalize` for a touch that never activated, `translation` held the total of the previous gesture. `useSwipe`'s `distance` did too. Now both are zero. The shared values `x` and `y` don't change: they keep their final number until the next gesture activates.
 
 ## [0.0.0-alpha.3] - 2026-11-22
 

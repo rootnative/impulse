@@ -200,6 +200,42 @@ describe('usePan', () => {
       expect(pan().x.value).toBe(42)
     })
 
+    it('reports no translation in onBegin, before the pan has moved anything', () => {
+      // `x` still holds the previous gesture's 42 at touch-down. That is not
+      // this gesture's movement, so the payload must not report it.
+      const onBegin = jest.fn()
+      renderPan({ onBegin })
+
+      fireGestureHandler(getByGestureTestId('pan'), [
+        move(0, 0, State.BEGAN),
+        move(0, 0),
+        move(42, 0),
+        move(42, 0, State.END),
+      ])
+      fireGestureHandler(getByGestureTestId('pan'), [
+        move(0, 0, State.BEGAN),
+        move(0, 0),
+        move(5, 0),
+        move(5, 0, State.END),
+      ])
+
+      expect(onBegin.mock.calls[1][0].translation).toEqual({ x: 0, y: 0 })
+    })
+
+    it('reports the translation in onFinalize for a pan that activated', () => {
+      const onFinalize = jest.fn()
+      renderPan({ onFinalize })
+
+      fireGestureHandler(getByGestureTestId('pan'), [
+        move(0, 0, State.BEGAN),
+        move(0, 0),
+        move(42, 0),
+        move(42, 0, State.END),
+      ])
+
+      expect(onFinalize.mock.calls[0][0].translation).toEqual({ x: 42, y: 0 })
+    })
+
     it('freezes the locked axis', () => {
       const pan = renderPan({ axis: 'x' })
 

@@ -66,7 +66,7 @@ Every hook also takes `alongside`, `blocks`, `deferTo`, and `testId`. See
 
 ```ts
 interface PanEvent {
-  translation: Point   // since the pan activated; zero at every gesture start
+  translation: Point   // since the pan activated; zero before it activates
   change: Point        // since the previous frame
   velocity: Point      // points per second
   absolute: Point      // touch point relative to the window

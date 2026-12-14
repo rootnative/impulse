@@ -371,6 +371,28 @@ describe('useSwipe', () => {
 
       expect(seen).toEqual([null])
     })
+
+    it('reports no translation or distance in onBegin, before the swipe has moved anything', () => {
+      // `x` still holds the previous gesture's 120 at touch-down. That is not
+      // this gesture's movement, so the payload must not report it.
+      const onBegin = jest.fn()
+      renderSwipe({ onBegin })
+
+      swipeTo(120, 0)
+      swipeTo(5, 0)
+
+      expect(onBegin.mock.calls[1][0].translation).toEqual({ x: 0, y: 0 })
+      expect(onBegin.mock.calls[1][0].distance).toBe(0)
+    })
+
+    it('reports the translation in onFinalize for a swipe that activated', () => {
+      const onFinalize = jest.fn()
+      renderSwipe({ onFinalize })
+
+      swipeTo(120, 0)
+
+      expect(onFinalize.mock.calls[0][0].translation).toEqual({ x: 120, y: 0 })
+    })
   })
 
   describe('shared values', () => {

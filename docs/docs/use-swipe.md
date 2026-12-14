@@ -111,6 +111,9 @@ interface SwipeEvent {
 }
 ```
 
+`translation` and `distance` are zero before the swipe activates: in `onBegin`,
+and in `onFinalize` for a touch that never activated.
+
 `onSwipe` receives a `CommittedSwipeEvent`: the same payload, with `direction`
 narrowed to a real direction. That saves the callback a null check for a case
 that can't happen.
