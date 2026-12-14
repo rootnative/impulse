@@ -42,20 +42,5 @@ The first stable version. Impulse gives you one React Native hook for each gestu
 - **A relation target needs a cast** (`as unknown as GestureReference`), because RNGH types it as a ref to a component type.
 - **`useHover` and `useEdgeSwipe` aren't written.**
 
-## [0.0.0-alpha.3] - 2026-11-22
-
-The fourth alpha. Documentation only: no runtime change. The docs, the package README and `llms.txt` fix wrong facts, and the cancel path is written once.
-
-### Documentation
-
-- **`SECURITY.md` no longer says that nothing is published.**
-- **The README says what happens when the finger moves during a long press.** It said that the finger may travel freely after recognition. That is the contract of RNGH. On the web, a move past `maxDistance` during a hold cancels the press, and native isn't checked.
-- **The intent callbacks are listed in full.** The Threads page listed 6 of the 14 intent callbacks. The web page, the README and the `IntentEndInfo` doc comment named 4 of the 8 end callbacks that take `IntentEndInfo`.
-- **The AI page gives the right size for a bound in radians.** It said that `Math.PI / 4`, read as degrees, gives a range 40 times too wide. It gives a range about 57 times too narrow.
-- **The install page lists the subpaths of all eight intents, and the README says that eight intents ship.**
-- **The full cancel-path contract is on the Threads and callbacks page.** Each intent page keeps a short version and the facts of its own intent.
-- **Some links into the docs changed.** Eleven headings now use contractions, such as "What Impulse doesn't do", so their anchors changed. A link to an old anchor opens the page at the top.
-
 [unreleased]: https://github.com/rootnative/impulse/compare/core@0.0.1...HEAD
 [0.0.1]: https://github.com/rootnative/impulse/releases/tag/core@0.0.1
-[0.0.0-alpha.3]: https://github.com/rootnative/impulse/releases/tag/core@0.0.0-alpha.3
