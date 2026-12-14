@@ -10,6 +10,11 @@ All notable changes to `@rootnative/impulse` are documented here. The format fol
 
 - **`useSwipe` takes the direction of a flick from the velocity.** A release that commits on speed alone got its direction from the sign of the translation. So a short drag to the right and a fast flick back to the left committed as `'right'`, because the finger lifted right of where it started. Now it commits as `'left'`. A release that travels `commitDistance` still commits the way the finger travelled.
 - **`usePan` and `useSwipe` report no translation before the gesture activates.** In `onBegin`, and in `onFinalize` for a touch that never activated, `translation` held the total of the previous gesture. `useSwipe`'s `distance` did too. Now both are zero. The shared values `x` and `y` don't change: they keep their final number until the next gesture activates.
+- **On Android, `usePan`, `useDrag` and `useSwipe` follow the midpoint of the fingers.** Gesture Handler's Android pan follows the newest finger, and iOS and web follow the midpoint. So with a pan next to a pinch, the content moved with one finger on Android only. The three hooks now turn on `averageTouches`. A gesture with one finger doesn't change.
+
+### Documentation
+
+- **The pinch page says which gesture moves the content when a pan and a pinch share a view.** The pan follows the midpoint of the fingers, and the pinch's `focal` is the same point. If the pinch moves the content with `focal`, set `pointers: 1` on the pan, or the content moves twice.
 
 ## [0.0.0-alpha.3] - 2026-11-22
 

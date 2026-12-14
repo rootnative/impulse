@@ -157,6 +157,22 @@ a scroll view, or a gesture from another library. See
 
 :::
 
+## A pan next to a pinch moves with the midpoint of the fingers
+
+`usePan`, `useDrag` and `useSwipe` follow the midpoint of all the fingers on
+iOS, Android and web. The pinch's `focal` is that same point, so in the pair
+both gestures follow the fingers. Let one gesture move the content:
+
+- **The pan moves it, and the pinch only scales it.** Use the pair as it is.
+- **The pinch moves it with `focal`.** Set `pointers: 1` on the pan, or the
+  content moves twice. On Android and web, the second finger then cancels the
+  pan. iOS isn't checked.
+
+```tsx
+const pan = usePan({ pointers: 1, onUpdate })
+const { gesture } = useGestures([pinch, pan], { mode: 'simultaneous' })
+```
+
 ## The cancel path
 
 `onPinchEnd` fires on both endings, and `cancelled` says which. `true` means

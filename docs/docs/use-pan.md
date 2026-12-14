@@ -141,6 +141,15 @@ See [Coexistence](/coexistence).
 
 :::
 
+## Two or more fingers
+
+With more than one finger down, the pan follows the midpoint of the fingers
+on iOS, Android and web. RNGH's Android pan follows the newest finger, so
+Impulse turns on RNGH's `averageTouches` there.
+
+A pinch's `focal` is the same midpoint. Before you pair a pan with a pinch, read
+[A pan next to a pinch](/use-pinch#a-pan-next-to-a-pinch-moves-with-the-midpoint-of-the-fingers).
+
 ## The cancel path
 
 `onPanEnd` fires on both endings, and `cancelled` says which. `true` means the

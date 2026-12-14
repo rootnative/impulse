@@ -95,6 +95,12 @@ describe('usePan', () => {
       expect(result.current.gesture.config.minPointers).toBe(2)
       expect(result.current.gesture.config.maxPointers).toBe(2)
     })
+
+    it('follows the midpoint of the fingers on Android, as on iOS and web', () => {
+      const { result } = renderHook(() => usePan())
+
+      expect(result.current.gesture.config.avgTouches).toBe(true)
+    })
   })
 
   describe('gesture identity', () => {

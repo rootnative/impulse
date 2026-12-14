@@ -117,6 +117,12 @@ describe('useSwipe', () => {
       expect(result.current.gesture.config.minDist).toBe(10)
     })
 
+    it('follows the midpoint of the fingers on Android, as on iOS and web', () => {
+      const { result } = renderHook(() => useSwipe())
+
+      expect(result.current.gesture.config.avgTouches).toBe(true)
+    })
+
     it('applies failOffset across the locked axis', () => {
       const { result } = renderHook(() =>
         useSwipe({ directions: ['left'], failOffset: 8 }),

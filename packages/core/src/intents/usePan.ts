@@ -394,6 +394,10 @@ export function usePan(options: UsePanOptions = {}): UsePanResult {
         pan.minDistance(threshold)
       }
 
+      // RNGH's Android pan follows the newest finger. iOS and web follow the
+      // midpoint of all fingers, so this makes Android do the same.
+      pan.averageTouches(true)
+
       // Applied conditionally rather than with a default, so an option the
       // consumer did not set leaves RNGH's own default in place instead of
       // Impulse overwriting it with a guess.
