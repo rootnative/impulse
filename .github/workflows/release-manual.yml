@@ -7,8 +7,8 @@ name: Release (manual)
 # @rootnative/impulse, and it must stay registered on npmjs.com. A rename
 # revokes nothing and warns about nothing: the run dies at the publish step
 # with npm's auth-as-404 (`404 PUT /@rootnative%2fimpulse`), after every gate
-# has passed. `rootnative/ui` lost a release to exactly that. A new publishing
-# workflow needs its own registration before its first run.
+# has passed. A new publishing workflow needs its own registration before its
+# first run.
 #
 # ## Who does what
 #

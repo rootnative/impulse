@@ -124,14 +124,13 @@ Unlike the [tap and double tap](/use-double-tap) pair, `race` is correct here.
 ## Hold, then drag
 
 RNGH has no "activate after this one activates" relation, so this is two
-gestures and a gate, not one option. Run them `alongside` each other. Let the
-drag read the flag that the press sets:
+gestures and a gate, not one option. Compose them in `simultaneous` mode. Let
+the drag read the flag that the press sets:
 
 ```tsx
-const hold = useLongPress({ alongside: dragRef })
+const hold = useLongPress()
 const drag = useDrag({
   threshold: 40,
-  alongside: hold.ref,
   onUpdate: () => {
     'worklet'
     if (!hold.isActive.value) {
@@ -140,6 +139,8 @@ const drag = useDrag({
     // …
   },
 })
+
+const { gesture } = useGestures([hold, drag], { mode: 'simultaneous' })
 ```
 
 `hold.isActive` is a shared value, so the worklets of the drag can read it

@@ -231,18 +231,19 @@ function toLongPressEvent(
  * ```
  *
  * **Hold, then drag.** RNGH has no "activate after this one activates"
- * relation, so this is two gestures and a gate rather than one option. Run
- * them `alongside` each other and let the drag read a flag the press sets:
+ * relation, so this is two gestures and a gate rather than one option.
+ * Compose them in `simultaneous` mode and let the drag read a flag the press
+ * sets:
  *
  * ```tsx
- * const hold = useLongPress({ alongside: dragRef })
+ * const hold = useLongPress()
  * const drag = useDrag({
- *   alongside: hold.ref,
  *   onUpdate: () => {
  *     'worklet'
  *     // ignore the movement until the press has been held
  *   },
  * })
+ * useGestures([hold, drag], { mode: 'simultaneous' })
  * ```
  *
  * `hold.isActive` is the flag, and it is a shared value precisely so the

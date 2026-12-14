@@ -174,6 +174,22 @@ This matches [`useLongPress`](/use-long-press) and differs from
 [`useTap`](/use-tap). Use `onBegin` for a grabbed state at touch-down. Clear it
 in `onFinalize`, which runs on both paths.
 
+## Drag only the selected item
+
+Turn the drag off with `enabled` while the item isn't selected. A gesture that
+is off keeps its relations, so drop them too. Then the gesture behind the item
+never depends on a drag that is off:
+
+```tsx
+const drag = useDrag({
+  enabled: selected,
+  blocks: selected ? canvasPan.ref : [],
+})
+```
+
+A drag on an item that isn't selected then goes to `canvasPan`. A tap can still
+select the item: put the tap on a `Pressable` or a [`useTap`](/use-tap).
+
 ## The cancel path
 
 `onDragEnd` fires on both endings, and `cancelled` says which. `true` means the

@@ -151,9 +151,9 @@ function latestOnRegistry() {
 //   - **A prerelease line already on `latest`.** `latest` points at an alpha
 //     already; the next alpha belongs in the same place.
 //
-// `rootnative/ui` is the cautionary version of this: its whole alpha line
-// went to `latest` and it has no `alpha` dist-tag at all, so the check has to
-// say *why* it is allowing it rather than silently waving it through.
+// A package whose whole alpha line went to `latest` has no `alpha` dist-tag
+// at all, so the check has to say *why* it is allowing it rather than
+// silently waving it through.
 const isPrerelease = actualVersion.includes('-')
 
 if (isPrerelease && distTag === 'latest') {

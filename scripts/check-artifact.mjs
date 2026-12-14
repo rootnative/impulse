@@ -13,9 +13,9 @@
  *      auto-workletizes by callee name, reads `call`, never matches, and the
  *      callback ships un-workletized. The UI thread then receives a plain
  *      object and the component dies with `TypeError: updater is not a
- *      function`. That defect cost `@rootnative/components` two releases.
- *      Impulse hands worklets to Reanimated on every gesture callback, so it
- *      is exposed to exactly the same failure, and no unit test can see it.
+ *      function`. Impulse hands worklets to Reanimated on every gesture
+ *      callback, so it is exposed to exactly this failure, and no unit test
+ *      can see it.
  *
  *   2. **The tarball carries the wrong files.** `files` in package.json
  *      carries negations (`!**\/__tests__`, `!**\/*.test.*`), and `src` ships
