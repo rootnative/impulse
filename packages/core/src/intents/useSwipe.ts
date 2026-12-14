@@ -148,7 +148,8 @@ export interface UseSwipeOptions extends GestureMemoOptions {
    * second. Default `800`.
    *
    * The flick: a release this fast commits even when it never travelled
-   * `commitDistance`. Either test is enough on its own.
+   * `commitDistance`. Either test is enough on its own. A release that
+   * commits on speed alone goes the way the finger was moving when it lifted.
    */
   commitSpeed?: number
   /**
@@ -276,30 +277,59 @@ function pickDirection(
   allowDown: boolean,
 ): SwipeDirection | null {
   'worklet'
-  const distanceX = Math.abs(translationX)
-  const distanceY = Math.abs(translationY)
-  if (distanceX >= distanceY) {
-    if (distanceX < commitDistance && Math.abs(velocityX) < commitSpeed) {
-      return null
-    }
-    if (translationX < 0) {
+  if (Math.abs(translationX) >= Math.abs(translationY)) {
+    const towards = commitSign(
+      translationX,
+      velocityX,
+      commitDistance,
+      commitSpeed,
+    )
+    if (towards < 0) {
       return allowLeft ? 'left' : null
     }
-    if (translationX > 0) {
+    if (towards > 0) {
       return allowRight ? 'right' : null
     }
     return null
   }
-  if (distanceY < commitDistance && Math.abs(velocityY) < commitSpeed) {
-    return null
-  }
-  if (translationY < 0) {
+  const towards = commitSign(
+    translationY,
+    velocityY,
+    commitDistance,
+    commitSpeed,
+  )
+  if (towards < 0) {
     return allowUp ? 'up' : null
   }
-  if (translationY > 0) {
+  if (towards > 0) {
     return allowDown ? 'down' : null
   }
   return null
+}
+
+/**
+ * The sign of the way a release commits along one axis, or `0` for a release
+ * that does not commit.
+ *
+ * A release that travelled `commitDistance` goes the way the finger travelled.
+ * A release that commits on speed alone goes the way the finger was moving
+ * when it lifted: a short drag to the right and a fast flick back to the left
+ * is a left swipe, even though the finger lifted right of where it started.
+ */
+function commitSign(
+  translation: number,
+  velocity: number,
+  commitDistance: number,
+  commitSpeed: number,
+): number {
+  'worklet'
+  if (Math.abs(translation) >= commitDistance) {
+    return Math.sign(translation)
+  }
+  if (Math.abs(velocity) >= commitSpeed) {
+    return Math.sign(velocity)
+  }
+  return 0
 }
 
 /**

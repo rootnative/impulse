@@ -1439,6 +1439,11 @@ direction. It reaches `onSwipeEnd` with `direction: null`, and never reaches
 
 Either commit test is enough on its own: far enough, or fast enough.
 
+A release that goes far enough commits the way the finger travelled. A release
+that commits on speed alone goes the way the finger was moving when it lifted.
+So a short drag to the right and a fast flick back to the left is a left
+swipe.
+
 > **WARNING — `commitSpeed` is untested, and neither number has a feel result**
 >
 > Too low and a card leaves on a nudge. Too high and a deliberate flick does

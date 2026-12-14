@@ -219,6 +219,48 @@ describe('useSwipe', () => {
       expect(onSwipe.mock.calls[0][0].direction).toBe('left')
     })
 
+    it('takes the direction of a flick from the velocity, not the translation', () => {
+      // A short drag to the right, then a fast flick back to the left. The
+      // finger lifts right of the activation point, but the swipe went left.
+      const onSwipe = jest.fn()
+      renderSwipe({ onSwipe })
+
+      swipeTo(15, 0, { velocityX: -1200 })
+
+      expect(onSwipe).toHaveBeenCalledTimes(1)
+      expect(onSwipe.mock.calls[0][0].direction).toBe('left')
+    })
+
+    it('takes the direction of a vertical flick from the velocity too', () => {
+      const onSwipe = jest.fn()
+      renderSwipe({ onSwipe })
+
+      swipeTo(0, 20, { velocityY: -1200 })
+
+      expect(onSwipe).toHaveBeenCalledTimes(1)
+      expect(onSwipe.mock.calls[0][0].direction).toBe('up')
+    })
+
+    it('does not commit a flick against a direction that is not allowed', () => {
+      const onSwipe = jest.fn()
+      renderSwipe({ directions: ['right'], onSwipe })
+
+      swipeTo(15, 0, { velocityX: -1200 })
+
+      expect(onSwipe).not.toHaveBeenCalled()
+    })
+
+    it('takes the direction from the travel when the release went far enough', () => {
+      // The distance test passed, so the travel decides, whatever the
+      // finger did as it lifted.
+      const onSwipe = jest.fn()
+      renderSwipe({ onSwipe })
+
+      swipeTo(120, 0, { velocityX: -1200 })
+
+      expect(onSwipe.mock.calls[0][0].direction).toBe('right')
+    })
+
     it('does not commit a release that is neither far enough nor fast enough', () => {
       const onSwipe = jest.fn()
       const onSwipeEnd = jest.fn()
