@@ -37,11 +37,14 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/docs/screenshots/docs-home-dark.jpg" />
-    <img src="assets/docs/screenshots/docs-home-light.jpg" alt="The Impulse docs home page, with the headline 'Declarative gestures for React Native.' and the example gallery in a phone frame" width="100%" />
-  </picture>
+  <img src="assets/docs/screenshots/phone-double-tap.gif" alt="The useDoubleTap screen of the demo: one tap counts as a single tap, and two quick taps count as a double tap" width="30%" />
+  &nbsp;
+  <img src="assets/docs/screenshots/phone-drag.gif" alt="The useDrag screen of the demo: a row drags sideways to show Archive, and a box drags inside its bounds and stretches past them" width="30%" />
+  &nbsp;
+  <img src="assets/docs/screenshots/phone-long-press.gif" alt="The useLongPress screen of the demo: the card turns green while the press is held, then shows the hold time" width="30%" />
 </p>
+
+<p align="center"><sub>Recorded in the live web demo, with a mouse. The dot shows the pointer.</sub></p>
 
 > **Status:** `0.0.1`. Eight intent hooks ship, with
 > composition and coexistence. `useHover` and `useEdgeSwipe` are not written
@@ -80,14 +83,6 @@
 | `useHover`, `useEdgeSwipe` | Designed, not written | — |
 
 ## 📱 Try it
-
-<p align="center">
-  <img src="assets/docs/screenshots/phone-double-tap.jpg" alt="The useDoubleTap screen of the demo: a card that takes one tap or two, a maxDelay choice, and the tap counts" width="30%" />
-  &nbsp;
-  <img src="assets/docs/screenshots/phone-swipe.jpg" alt="The useSwipe screen of the demo: horizontal cards to swipe inside a vertical list" width="30%" />
-  &nbsp;
-  <img src="assets/docs/screenshots/phone-pinch.jpg" alt="The usePinch screen of the demo: a zoom viewer with its scale shown as 1.00x" width="30%" />
-</p>
 
 <table>
   <tr>
