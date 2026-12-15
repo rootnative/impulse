@@ -10,8 +10,8 @@
 <h1 align="center">Impulse</h1>
 
 <p align="center">
-  Declarative gestures for React Native, on iOS, Android, and the web.<br />
-  A gesture is an intent, such as <code>useSwipe</code> or <code>usePinch</code>, not a builder chain.
+  Declarative gestures for React Native, built on Gesture Handler.<br />
+  A gesture is an intent, such as <code>useSwipe</code> or <code>usePinch</code>, not a builder chain. On iOS, Android, and the web.
 </p>
 
 <p align="center">
