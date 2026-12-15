@@ -6,6 +6,10 @@ All notable changes to `@rootnative/impulse` are documented here. The format fol
 
 This section holds every change since `0.0.1`.
 
+### Fixed
+
+- **The license link of the README works on the npm page.** It was relative, and npm can't follow a relative link. It's a full URL now.
+
 ## [0.0.1] - 2026-12-15
 
 The first stable version. Impulse gives you one React Native hook for each gesture intent, on top of `react-native-gesture-handler` (RNGH). It targets the Expo SDK 58 band. The docs are at [rootnative.org/impulse](https://rootnative.org/impulse/), and the old `rootnative.github.io/impulse` links redirect there.

@@ -8,7 +8,7 @@
 
 [![npm](https://img.shields.io/npm/v/@rootnative/impulse.svg)](https://www.npmjs.com/package/@rootnative/impulse)
 [![Gesture Handler 3](https://img.shields.io/badge/gesture--handler-3.x-6B4FBB)](https://docs.swmansion.com/react-native-gesture-handler/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rootnative/impulse/blob/main/packages/core/LICENSE)
 
 Declarative gesture primitives for React Native, built as a thin wrapper around [`react-native-gesture-handler`](https://docs.swmansion.com/react-native-gesture-handler/) (RNGH). You write a gesture as an intent, not as a builder chain.
 
@@ -370,4 +370,4 @@ An agent reads `node_modules/@rootnative/impulse/llms.txt` for the exact API of 
 
 ## Licence
 
-MIT © Root Native. See [LICENSE](./LICENSE).
+MIT © Root Native. See [LICENSE](https://github.com/rootnative/impulse/blob/main/packages/core/LICENSE).
