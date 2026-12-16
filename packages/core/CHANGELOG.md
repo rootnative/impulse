@@ -4,7 +4,11 @@ All notable changes to `@rootnative/impulse` are documented here. The format fol
 
 ## [Unreleased]
 
-This section holds every change since `0.0.1`.
+This section holds every change since `0.0.2`.
+
+## [0.0.2] - 2026-12-16
+
+A docs release, with no change to the code. On the npm page, the license link of the README works, and the README and the package description start with one line that says what Impulse is.
 
 ### Fixed
 
@@ -46,5 +50,6 @@ The first stable version. Impulse gives you one React Native hook for each gestu
 - **A relation target needs a cast** (`as unknown as GestureReference`), because RNGH types it as a ref to a component type.
 - **`useHover` and `useEdgeSwipe` aren't written.**
 
-[unreleased]: https://github.com/rootnative/impulse/compare/core@0.0.1...HEAD
+[unreleased]: https://github.com/rootnative/impulse/compare/core@0.0.2...HEAD
+[0.0.2]: https://github.com/rootnative/impulse/releases/tag/core@0.0.2
 [0.0.1]: https://github.com/rootnative/impulse/releases/tag/core@0.0.1
