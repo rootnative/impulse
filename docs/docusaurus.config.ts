@@ -8,8 +8,7 @@ const baseUrl = '/impulse/'
 
 const config: Config = {
   title: 'Impulse',
-  tagline:
-    'Declarative gesture primitives for React Native on iOS, Android, and web (partial)',
+  tagline: 'Declarative gestures for React Native, built on Gesture Handler',
   url: 'https://rootnative.org',
   baseUrl,
   onBrokenLinks: 'throw',

@@ -9,8 +9,8 @@
 ---
 # Impulse
 
-**Declarative gesture primitives for React Native.** Impulse is a thin,
-ergonomic wrapper around
+**Declarative gestures for React Native, built on Gesture Handler.** Impulse
+runs on
 [react-native-gesture-handler](https://docs.swmansion.com/react-native-gesture-handler/)
 (RNGH).
 

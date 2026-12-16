@@ -1,7 +1,7 @@
 # @rootnative/impulse
 
-> Declarative gesture primitives for React Native, built on
-> react-native-gesture-handler. One hook per intent. Hooks return shared values
+> Declarative gestures for React Native, built on Gesture Handler
+> (react-native-gesture-handler). One hook per intent. Hooks return shared values
 > and a gesture. Impulse starts no animation and ships no components.
 
 Status: 0.0.2. Eight intents ship. A device sweep on an Android
