@@ -17,17 +17,19 @@
   </defs>
 
   <rect width="1200" height="630" fill="#0b0912" />
-  <rect width="1200" height="630" fill="url(#cardGlow)" />
-  <rect y="625" width="1200" height="5" fill="url(#cardBar)" />
+  <g transform="translate(0 0)">
+    <rect width="1200" height="630" fill="url(#cardGlow)" />
+    <rect y="625" width="1200" height="5" fill="url(#cardBar)" />
 
-  <g transform="translate(88 74) scale(3.2)">
-      <g>
-        <path d="M 20.01 54.03 L 44.26 29.78 L 34.22 19.74 L 9.97 43.99 Z" fill="#c9bced" />
-        <path d="M 48.01 42.01 L 48.01 15.99 L 21.99 15.99 Z" fill="#9a83d8" />
-      </g>
+    <g transform="translate(88 74) scale(3.2)">
+        <g>
+          <path d="M 20.01 54.03 L 44.26 29.78 L 34.22 19.74 L 9.97 43.99 Z" fill="#c9bced" />
+          <path d="M 48.01 42.01 L 48.01 15.99 L 21.99 15.99 Z" fill="#9a83d8" />
+        </g>
+    </g>
+
+    <text x="110" y="392" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="-3" fill="#fafafa">Impulse</text>
+    <text x="110" y="448" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="500" fill="#a1a1aa">Declarative gestures for React Native, built on Gesture Handler</text>
+    <text x="110" y="524" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="500" letter-spacing="0.4" fill="#71717a">@rootnative/impulse</text>
   </g>
-
-  <text x="110" y="392" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="-3" fill="#fafafa">Impulse</text>
-  <text x="110" y="448" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="500" fill="#a1a1aa">Declarative gestures for React Native, built on Gesture Handler</text>
-  <text x="110" y="524" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="500" letter-spacing="0.4" fill="#71717a">@rootnative/impulse</text>
 </svg>
