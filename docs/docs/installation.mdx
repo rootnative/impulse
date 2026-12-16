@@ -81,15 +81,18 @@ doesn't compose with an Impulse gesture. A relation target must be
 ## Add the root view
 
 Render `<GestureHandlerRootView>` above every component that uses a gesture.
-Wrap your app at its entry point.
+Wrap what your root component returns. With Expo Router, that's the root
+layout, `src/app/_layout.tsx` in a new app:
 
 ```tsx
+import { Stack } from 'expo-router'
+import { StyleSheet } from 'react-native'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
-export default function App() {
+export default function RootLayout() {
   return (
     <GestureHandlerRootView style={styles.root}>
-      <Navigation />
+      <Stack />
     </GestureHandlerRootView>
   )
 }
@@ -98,6 +101,8 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
 })
 ```
+
+Without Expo Router, wrap your `App` component the same way.
 
 :::danger A missing root view fails silently on web and in a release build
 

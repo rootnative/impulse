@@ -130,18 +130,46 @@ release build, nothing warns you.
 ## A first gesture
 
 ```tsx
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 import { GestureDetector, useTap } from '@rootnative/impulse'
 
-function Card() {
-  const tap = useTap({ onTap: () => select() })
+export function TapCard() {
+  const [taps, setTaps] = useState(0)
+  const addTap = () => setTaps((count) => count + 1)
+  const tap = useTap({ onTap: addTap })
 
   return (
     <GestureDetector gesture={tap.gesture}>
-      <View style={styles.card} />
+      <View
+        style={styles.card}
+        accessible
+        accessibilityRole="button"
+        accessibilityActions={[{ name: 'activate' }]}
+        onAccessibilityAction={addTap}
+      >
+        <Text style={styles.label}>Taps: {taps}</Text>
+      </View>
     </GestureDetector>
   )
 }
+
+const styles = StyleSheet.create({
+  card: {
+    width: 200,
+    height: 120,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#5a3fa6',
+  },
+  label: { color: '#ffffff', fontSize: 18 },
+})
 ```
+
+Render `<TapCard />` on a screen. Each tap on the card adds one to the count.
+VoiceOver and TalkBack can't see a tap gesture, so the view also declares the
+`activate` action that they call.
 
 The package entry re-exports `GestureDetector`, because every hook's result
 needs it. `@rootnative/impulse` stays your only gesture import.

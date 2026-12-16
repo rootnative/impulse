@@ -121,15 +121,19 @@ the worklets Babel plugin for you. In a bare React Native app, add
 `react-native-worklets/plugin` as the last Babel plugin. Then run
 `npx pod-install` for iOS.
 
-Render `<GestureHandlerRootView>` above every component that uses a gesture:
+Render `<GestureHandlerRootView>` above every component that uses a gesture.
+Wrap what your root component returns. With Expo Router, that's the root
+layout, `src/app/_layout.tsx` in a new app:
 
 ```tsx
+import { Stack } from 'expo-router'
+import { StyleSheet } from 'react-native'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
-export default function App() {
+export default function RootLayout() {
   return (
     <GestureHandlerRootView style={styles.root}>
-      <Navigation />
+      <Stack />
     </GestureHandlerRootView>
   )
 }
@@ -138,6 +142,8 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
 })
 ```
+
+Without Expo Router, wrap your `App` component the same way.
 
 > [!WARNING]
 > Without the root view, a gesture never fires. In development on iOS and
@@ -148,18 +154,46 @@ const styles = StyleSheet.create({
 Then attach a gesture:
 
 ```tsx
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 import { GestureDetector, useTap } from '@rootnative/impulse'
 
-function Card() {
-  const tap = useTap({ onTap: () => select() })
+export function TapCard() {
+  const [taps, setTaps] = useState(0)
+  const addTap = () => setTaps((count) => count + 1)
+  const tap = useTap({ onTap: addTap })
 
   return (
     <GestureDetector gesture={tap.gesture}>
-      <View style={styles.card} />
+      <View
+        style={styles.card}
+        accessible
+        accessibilityRole="button"
+        accessibilityActions={[{ name: 'activate' }]}
+        onAccessibilityAction={addTap}
+      >
+        <Text style={styles.label}>Taps: {taps}</Text>
+      </View>
     </GestureDetector>
   )
 }
+
+const styles = StyleSheet.create({
+  card: {
+    width: 200,
+    height: 120,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#5a3fa6',
+  },
+  label: { color: '#ffffff', fontSize: 18 },
+})
 ```
+
+Render `<TapCard />` on a screen. Each tap on the card adds one to the count.
+VoiceOver and TalkBack can't see a tap gesture, so the view also declares the
+`activate` action that they call.
 
 > [!TIP]
 > Import one hook from its subpath, such as `@rootnative/impulse/drag`. Then an
