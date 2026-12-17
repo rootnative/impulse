@@ -96,7 +96,7 @@ jobs:
       # The release commit is pushed to the branch of the dispatch, so the
       # tree is the tree of that branch. Only main and a release branch can
       # release. A release branch gets a dist-tag of its own, so a backport
-      # never moves `latest`.
+      # never moves `latest`. The REF test stops a tag with a branch name.
       - name: Find the branch and the dist-tag
         id: target
         env:
@@ -106,10 +106,10 @@ jobs:
         run: |
           if [ "$REF" = "refs/heads/main" ]; then
             DIST_TAG="$TAG_INPUT"
-          elif echo "$BRANCH" | grep -Eq '^release/[0-9]+\.[0-9]+\.x$'; then
+          elif [ "$REF" = "refs/heads/$BRANCH" ] && echo "$BRANCH" | grep -Eq '^release/[0-9]+\.[0-9]+\.x$'; then
             DIST_TAG="release-${BRANCH#release/}"
           else
-            echo "::error::Dispatch this workflow from main, or from a release branch named release/<major>.<minor>.x. This run is on $BRANCH."
+            echo "::error::Dispatch this workflow from main, or from a release branch named release/<major>.<minor>.x. This run is on $REF."
             exit 1
           fi
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
@@ -278,10 +278,18 @@ jobs:
         run: |
           prerelease=""
           case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
-          # A backport isn't the latest release of the repository.
+          # A backport isn't the latest release of the repository. GitHub
+          # doesn't document the tag that its notes start from, and a newer
+          # line has newer tags. A release branch holds only its own line, so
+          # there the nearest older tag is the previous release.
           latest=""
-          [ "$BRANCH" = "main" ] || latest="--latest=false"
-          gh release create "core@$VERSION" --title "$VERSION" --target "$BRANCH" --generate-notes $prerelease $latest
+          notes_start=""
+          if [ "$BRANCH" != "main" ]; then
+            latest="--latest=false"
+            previous=$(git describe --tags --abbrev=0 --exclude "core@$VERSION" HEAD 2>/dev/null || true)
+            if [ -n "$previous" ]; then notes_start="--notes-start-tag $previous"; fi
+          fi
+          gh release create "core@$VERSION" --title "$VERSION" --target "$BRANCH" --generate-notes $prerelease $latest $notes_start
 
       # A push made with GITHUB_TOKEN starts no workflow, so the release commit
       # would not reach the docs site until the next human push. A dispatch is
