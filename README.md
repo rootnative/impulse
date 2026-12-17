@@ -286,6 +286,12 @@ Worklets 0.14), with React 19.3.0 and RNGH 3.3 or later. A bare React Native
 app works on the same versions. An Expo SDK 59 app needs `0.0.3` or later. An
 Expo SDK 57 app uses `0.0.0-alpha.1`.
 
+A breaking release starts a new line, such as `0.1.x` after `0.0.x`. When a
+new line drops an Expo SDK, this section names the older line for that SDK.
+It also gives the install command, such as
+`npm install @rootnative/impulse@~0.0.3`. That line still gets fixes for
+crashes, security problems, and problems that you report.
+
 | Peer | Range |
 | --- | --- |
 | `react` | `>=19.3.0 <20.0.0` |

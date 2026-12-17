@@ -2,12 +2,14 @@
 
 ## Supported versions
 
-Only the latest release gets security fixes.
+The latest release gets security fixes. An older line that the Runtime section
+of the README names, such as `0.0.x`, gets them too.
 
-| Version                             | Supported |
-| ----------------------------------- | --------- |
-| `@rootnative/impulse`, latest release | Yes       |
-| Older releases                      | No        |
+| Version | Supported |
+| --- | --- |
+| `@rootnative/impulse`, latest release | Yes |
+| The newest release of an older line in the Runtime section | Yes |
+| Other older releases | No |
 
 ## Report a vulnerability
 
