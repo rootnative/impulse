@@ -18,7 +18,7 @@
   <a href="https://github.com/rootnative/impulse/actions/workflows/ci-build.yml"><img src="https://github.com/rootnative/impulse/actions/workflows/ci-build.yml/badge.svg?branch=main" alt="Build and test status" /></a>
   <a href="https://github.com/rootnative/impulse/actions/workflows/deploy-web.yml"><img src="https://github.com/rootnative/impulse/actions/workflows/deploy-web.yml/badge.svg?branch=main" alt="Docs and demo deploy status" /></a>
   <a href="https://www.npmjs.com/package/@rootnative/impulse"><img src="https://img.shields.io/npm/v/@rootnative/impulse?label=npm&logo=npm&color=6B4FBB" alt="npm version of @rootnative/impulse" /></a>
-  <img src="https://img.shields.io/badge/Expo_SDK-58-000020?logo=expo&logoColor=white" alt="Expo SDK 58" />
+  <img src="https://img.shields.io/badge/Expo_SDK-58_%7C_59-000020?logo=expo&logoColor=white" alt="Expo SDK 58 and 59" />
   <img src="https://img.shields.io/badge/Gesture_Handler-3.3-6B4FBB" alt="Gesture Handler 3.3" />
   <img src="https://img.shields.io/badge/platforms-iOS_%7C_Android_%7C_Web_%28partial%29-6B4FBB" alt="Platforms: iOS, Android, and web (partial)" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-6B4FBB" alt="MIT licence" /></a>
@@ -280,21 +280,24 @@ component follow a finger. Use Impulse for the gesture itself.
 
 ## 📅 Runtime
 
-Impulse is developed against **Expo SDK 58**: React 19.3.0, React Native
-0.88.1, RNGH 3.3.0, Reanimated 4.7.1, and Worklets 0.13.0. An Expo
-SDK 57 app uses `0.0.0-alpha.1`.
+Impulse runs on **Expo SDK 58** (React Native 0.88, Reanimated 4.7,
+Worklets 0.13) and on **Expo SDK 59** (React Native 0.89, Reanimated 4.8,
+Worklets 0.14), with React 19.3.0 and RNGH 3.3 or later. A bare React Native
+app works on the same versions. An Expo SDK 59 app needs `0.0.3` or later. An
+Expo SDK 57 app uses `0.0.0-alpha.1`.
 
 | Peer | Range |
 | --- | --- |
 | `react` | `>=19.3.0 <20.0.0` |
-| `react-native` | `>=0.88.0 <0.89.0` |
+| `react-native` | `~0.88.0 \|\| ~0.89.0` |
 | `react-native-gesture-handler` | `>=3.3.0 <4.0.0` |
-| `react-native-reanimated` | `>=4.7.0 <4.8.0` |
-| `react-native-worklets` | `>=0.13.0 <0.14.0` |
+| `react-native-reanimated` | `~4.7.0 \|\| ~4.8.0` |
+| `react-native-worklets` | `~0.13.0 \|\| ~0.14.0` |
 
-The Reanimated and Worklets ranges are narrow on purpose. The two packages are
-locked to each other, and a wider range lets a package manager pair versions
-that don't install.
+Each range has one part for each SDK. Reanimated and Worklets are locked to
+each other: Reanimated 4.7 needs Worklets 0.13, and Reanimated 4.8 needs
+Worklets 0.14. Keep the two on the versions of one SDK. A mix doesn't
+install.
 
 Impulse builds its gestures with the builder API of RNGH
 (`Gesture.Pan()`). RNGH 3 marks that API as deprecated, and it still
@@ -342,8 +345,8 @@ files.
 
 | Layer | Technology |
 | --- | --- |
-| Runtime | React 19.3, React Native 0.88, Expo SDK 58 |
-| Gestures | `react-native-gesture-handler` 3.3 (the builder API), with Reanimated 4.7 and Worklets 0.13 as peers |
+| Runtime | React 19.3, React Native 0.88 or 0.89, Expo SDK 58 or 59 |
+| Gestures | `react-native-gesture-handler` 3.3 (the builder API), with Reanimated 4.7 or 4.8 and its Worklets as peers |
 | Language | TypeScript 5, strict mode |
 | Build | tsup (ESM output), Turborepo |
 | Package manager | pnpm 10 |

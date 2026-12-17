@@ -4,7 +4,15 @@ All notable changes to `@rootnative/impulse` are documented here. The format fol
 
 ## [Unreleased]
 
-This section holds every change since `0.0.2`.
+This section holds every change since `0.0.3`.
+
+## [0.0.3] - 2026-12-17
+
+Impulse accepts the runtime of Expo SDK 59, next to Expo SDK 58. No API changed.
+
+### Added
+
+- **Impulse accepts the runtime of Expo SDK 59.** The peer ranges take React Native 0.89, Reanimated 4.8 and `react-native-worklets` 0.14, next to React Native 0.88, Reanimated 4.7 and worklets 0.13 of Expo SDK 58. Each range has one part for each SDK (`react-native ~0.88.0 || ~0.89.0`), so keep Reanimated and worklets on the versions of one SDK: Reanimated 4.8 needs worklets 0.14. RNGH 3.5, the version of Expo SDK 59, was already in the range.
 
 ## [0.0.2] - 2026-12-16
 
@@ -50,6 +58,7 @@ The first stable version. Impulse gives you one React Native hook for each gestu
 - **A relation target needs a cast** (`as unknown as GestureReference`), because RNGH types it as a ref to a component type.
 - **`useHover` and `useEdgeSwipe` aren't written.**
 
-[unreleased]: https://github.com/rootnative/impulse/compare/core@0.0.2...HEAD
+[unreleased]: https://github.com/rootnative/impulse/compare/core@0.0.3...HEAD
+[0.0.3]: https://github.com/rootnative/impulse/releases/tag/core@0.0.3
 [0.0.2]: https://github.com/rootnative/impulse/releases/tag/core@0.0.2
 [0.0.1]: https://github.com/rootnative/impulse/releases/tag/core@0.0.1

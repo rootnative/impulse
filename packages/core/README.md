@@ -22,7 +22,7 @@ npx expo install @rootnative/impulse react-native-gesture-handler react-native-r
 
 In an Expo app, `npx expo install` picks the peer versions that match your SDK, and `babel-preset-expo` adds the worklets Babel plugin. You don't change Babel. In a bare React Native app, install the four packages with your package manager. Add `react-native-worklets/plugin` as the last Babel plugin. Then run `npx pod-install` for iOS. See [Installation](https://rootnative.org/impulse/installation/).
 
-**Peer dependencies:** `react >=19.3.0`, `react-native >=0.88.0 <0.89.0`, `react-native-gesture-handler >=3.3.0 <4.0.0`, `react-native-reanimated >=4.7.0 <4.8.0`, `react-native-worklets >=0.13.0 <0.14.0`. This is the Expo SDK 58 band; an Expo SDK 57 app uses `0.0.0-alpha.1`.
+**Peer dependencies:** `react >=19.3.0`, `react-native ~0.88.0 || ~0.89.0`, `react-native-gesture-handler >=3.3.0 <4.0.0`, `react-native-reanimated ~4.7.0 || ~4.8.0`, `react-native-worklets ~0.13.0 || ~0.14.0`. These are the versions of Expo SDK 58 and Expo SDK 59; an Expo SDK 57 app uses `0.0.0-alpha.1`.
 
 **Platforms:** iOS and Android are supported. An iOS simulator and an Android emulator drove every intent, and no physical device ran them. Web is partial: `useTap`, `useDoubleTap`, `useLongPress`, and `useDrag` work under a mouse in a desktop browser, and the other four intents aren't checked. Web needs `react-dom` and `react-native-web`. Electron, macOS, and Windows are not tested. See [Platforms](https://rootnative.org/impulse/installation#platforms).
 

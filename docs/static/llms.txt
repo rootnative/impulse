@@ -24,9 +24,11 @@ and https://rootnative.org/impulse/web
 
 npm install @rootnative/impulse
 
-Peers (the Expo SDK 58 band): react >=19.3.0, react-native >=0.88.0 <0.89.0,
-react-native-gesture-handler >=3.3.0 <4.0.0, react-native-reanimated >=4.7.0
-<4.8.0, react-native-worklets >=0.13.0 <0.14.0. An Expo SDK 57 app uses
+Peers (Expo SDK 58 or Expo SDK 59): react >=19.3.0, react-native ~0.88.0 ||
+~0.89.0, react-native-gesture-handler >=3.3.0 <4.0.0, react-native-reanimated
+~4.7.0 || ~4.8.0, react-native-worklets ~0.13.0 || ~0.14.0. Keep Reanimated
+and Worklets on the versions of one SDK (4.7 with 0.13, 4.8 with 0.14). An
+Expo SDK 59 app needs 0.0.3 or later. An Expo SDK 57 app uses
 0.0.0-alpha.1. Impulse builds gestures with the RNGH builder API
 (Gesture.Pan()); an RNGH 3 hook gesture (usePanGesture) does not
 compose with an Impulse gesture.

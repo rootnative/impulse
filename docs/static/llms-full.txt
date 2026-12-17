@@ -247,21 +247,24 @@ In a bare React Native app, install them with your package manager. Then run
 | Peer | Range |
 | --- | --- |
 | `react` | `>=19.3.0 <20.0.0` |
-| `react-native` | `>=0.88.0 <0.89.0` |
+| `react-native` | `~0.88.0 \|\| ~0.89.0` |
 | `react-native-gesture-handler` | `>=3.3.0 <4.0.0` |
-| `react-native-reanimated` | `>=4.7.0 <4.8.0` |
-| `react-native-worklets` | `>=0.13.0 <0.14.0` |
+| `react-native-reanimated` | `~4.7.0 \|\| ~4.8.0` |
+| `react-native-worklets` | `~0.13.0 \|\| ~0.14.0` |
 
-> **NOTE — Why the Reanimated range is so narrow**
+> **NOTE — Why each range has two parts**
 >
-> Reanimated 4 and `react-native-worklets` are version-locked to each other. An
-> open upper bound lets a package manager pair a new Reanimated with an old
-> worklets build, and that pair doesn't install. The two narrow ranges are on
-> purpose. Don't widen them.
+> Reanimated 4 and `react-native-worklets` are version-locked to each other:
+> Reanimated 4.7 needs worklets 0.13, and Reanimated 4.8 needs worklets 0.14.
+> So each range has one part for each Expo SDK. Keep the two packages on the
+> versions of one SDK. A mix, such as Reanimated 4.8 with worklets 0.13,
+> doesn't install.
 
-Impulse is developed against **Expo SDK 58**: React 19.3.0, React Native
-0.88.1, RNGH 3.3.0, Reanimated 4.7.1, and Worklets 0.13.0. An Expo
-SDK 57 app uses `0.0.0-alpha.1`.
+Impulse runs on **Expo SDK 58** (React Native 0.88, Reanimated 4.7,
+Worklets 0.13) and on **Expo SDK 59** (React Native 0.89, Reanimated 4.8,
+Worklets 0.14), with React 19.3.0 and RNGH 3.3 or later. A bare React Native
+app works on the same versions. An Expo SDK 59 app needs `0.0.3` or later. An
+Expo SDK 57 app uses `0.0.0-alpha.1`.
 
 Impulse builds its gestures with the builder API of RNGH
 (`Gesture.Pan()`). RNGH 3 marks that API as deprecated, and it still
