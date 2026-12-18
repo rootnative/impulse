@@ -158,6 +158,17 @@ RNGH 3 marks `LegacyScrollView` and `LegacyFlatList` as deprecated,
 together with the gesture builder that Impulse uses, so your editor can show
 them struck through. They work in RNGH 3.
 
+RNGH 2 (Expo SDK 57) has no `Legacy` names. There, the `ScrollView` and
+`FlatList` of the same subpath carry the tag, so use them:
+
+```tsx
+// RNGH 2 only. The ref carries a handlerTag.
+import { ScrollView } from '@rootnative/impulse/gesture-handler'
+
+const scrollRef = useRef<ScrollView>(null)
+const drag = useDrag({ axis: 'both', blocks: scrollRef })
+```
+
 :::warning This isn't a web-only problem
 
 RNGH resolves relations in its shared code, so the behaviour is the same on

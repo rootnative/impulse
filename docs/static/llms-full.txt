@@ -246,25 +246,28 @@ In a bare React Native app, install them with your package manager. Then run
 
 | Peer | Range |
 | --- | --- |
-| `react` | `>=19.3.0 <20.0.0` |
-| `react-native` | `~0.88.0 \|\| ~0.89.0` |
-| `react-native-gesture-handler` | `>=3.3.0 <4.0.0` |
-| `react-native-reanimated` | `~4.7.0 \|\| ~4.8.0` |
-| `react-native-worklets` | `~0.13.0 \|\| ~0.14.0` |
+| `react` | `~19.2.3 \|\| >=19.3.0 <20.0.0` |
+| `react-native` | `~0.86.0 \|\| ~0.88.0 \|\| ~0.89.0` |
+| `react-native-gesture-handler` | `~2.32.0 \|\| >=3.3.0 <4.0.0` |
+| `react-native-reanimated` | `~4.5.0 \|\| ~4.7.0 \|\| ~4.8.0` |
+| `react-native-worklets` | `~0.10.0 \|\| ~0.13.0 \|\| ~0.14.0` |
 
-> **NOTE — Why each range has two parts**
+> **NOTE — Why each range has more than one part**
 >
 > Reanimated 4 and `react-native-worklets` are version-locked to each other:
-> Reanimated 4.7 needs worklets 0.13, and Reanimated 4.8 needs worklets 0.14.
-> So each range has one part for each Expo SDK. Keep the two packages on the
+> Reanimated 4.5 needs worklets 0.10, 4.7 needs 0.13, and 4.8 needs 0.14. So
+> each range has one part for each Expo SDK. Keep the two packages on the
 > versions of one SDK. A mix, such as Reanimated 4.8 with worklets 0.13,
 > doesn't install.
 
-Impulse runs on **Expo SDK 58** (React Native 0.88, Reanimated 4.7,
-Worklets 0.13) and on **Expo SDK 59** (React Native 0.89, Reanimated 4.8,
-Worklets 0.14), with React 19.3.0 and RNGH 3.3 or later. A bare React Native
-app works on the same versions. An Expo SDK 59 app needs `0.0.3` or later. An
-Expo SDK 57 app uses `0.0.0-alpha.1`.
+Impulse runs on three Expo SDKs. A bare React Native app works on the same
+versions.
+
+| Expo SDK | React | React Native | RNGH | Reanimated | Worklets | Impulse |
+| --- | --- | --- | --- | --- | --- | --- |
+| 57 | 19.2.3 | 0.86 | 2.32 | 4.5 | 0.10 | `0.0.4` or later |
+| 58 | 19.3.0 | 0.88 | 3.3 | 4.7 | 0.13 | `0.0.1` or later |
+| 59 | 19.3.0 | 0.89 | 3.5 | 4.8 | 0.14 | `0.0.3` or later |
 
 A breaking release starts a new line, such as `0.1.x` after `0.0.x`. When a
 new line drops an Expo SDK, this page names the older line for that SDK.
@@ -273,10 +276,11 @@ It also gives the install command, such as
 crashes, security problems, and problems that you report.
 
 Impulse builds its gestures with the builder API of RNGH
-(`Gesture.Pan()`). RNGH 3 marks that API as deprecated, and it still
-runs it. A gesture from the RNGH 3 hook API (`usePanGesture`)
-doesn't compose with an Impulse gesture. A relation target must be
-`LegacyScrollView` or `LegacyFlatList`. See [Coexistence](/coexistence).
+(`Gesture.Pan()`), which RNGH 2 and RNGH 3 both have. RNGH 3 marks that API
+as deprecated, and it still runs it. A gesture from the RNGH 3 hook API
+(`usePanGesture`) doesn't compose with an Impulse gesture. With RNGH 3, a
+relation target must be `LegacyScrollView` or `LegacyFlatList`. With RNGH 2,
+it's `ScrollView` or `FlatList`. See [Coexistence](/coexistence).
 
 ## Add the root view
 
@@ -1114,8 +1118,9 @@ up**. Set it when a mostly diagonal move must go to the other gesture.
 > scroll for each touch. Set `blocks: scrollRef`, so the drag wins on its own
 > view. Don't use `deferTo` with a scroll view: the drag never starts.
 >
-> And the scroll view must be RNGH's `LegacyScrollView`, or RNGH drops the
-> relation. Impulse warns in development when it catches this. See
+> And the scroll view must be RNGH's `LegacyScrollView` (with RNGH 2, its
+> `ScrollView`), or RNGH drops the relation. Impulse warns in development when
+> it catches this. See
 > [Coexistence](/coexistence).
 
 ## Payload
@@ -2312,6 +2317,17 @@ RNGH 3 marks `LegacyScrollView` and `LegacyFlatList` as deprecated,
 together with the gesture builder that Impulse uses, so your editor can show
 them struck through. They work in RNGH 3.
 
+RNGH 2 (Expo SDK 57) has no `Legacy` names. There, the `ScrollView` and
+`FlatList` of the same subpath carry the tag, so use them:
+
+```tsx
+// RNGH 2 only. The ref carries a handlerTag.
+import { ScrollView } from '@rootnative/impulse/gesture-handler'
+
+const scrollRef = useRef<ScrollView>(null)
+const drag = useDrag({ axis: 'both', blocks: scrollRef })
+```
+
 > **WARNING — This isn't a web-only problem**
 >
 > RNGH resolves relations in its shared code, so the behaviour is the same on
@@ -3226,7 +3242,8 @@ discover those from its own output:
 - RNGH drops a relation against React Native's `ScrollView`, or RNGH 3's own
   `ScrollView`, because the ref carries no `handlerTag`. Use
   `LegacyScrollView` or `LegacyFlatList` from
-  `@rootnative/impulse/gesture-handler`. Impulse warns once in development
+  `@rootnative/impulse/gesture-handler`. With RNGH 2 (Expo SDK 57), use the
+  `ScrollView` or `FlatList` of that subpath. Impulse warns once in development
   when the ref is filled before the gesture mounts. It can't see the case
   where the ref is filled later.
 - A missing `<GestureHandlerRootView>` means gestures never fire. In
@@ -3336,7 +3353,8 @@ The gaps you can hit:
   `ScrollView`.** The ref carries no `handlerTag`, so RNGH
   installs nothing. Impulse warns once in development when it can see the
   problem, which is when the ref is filled before the gesture mounts. A target
-  that mounts later stays silent. Use RNGH's `LegacyScrollView`. See
+  that mounts later stays silent. Use RNGH's `LegacyScrollView`, or with RNGH
+  2 its `ScrollView`. See
   [Coexistence](/coexistence).
 - **A missing `<GestureHandlerRootView>` fails silently on web and in a release
   build.** In development on iOS and Android, RNGH 3 throws an error

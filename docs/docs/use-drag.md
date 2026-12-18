@@ -110,8 +110,9 @@ scrolls. With `axis: 'both'`, the threshold is radial and competes with the
 scroll for each touch. Set `blocks: scrollRef`, so the drag wins on its own
 view. Don't use `deferTo` with a scroll view: the drag never starts.
 
-And the scroll view must be RNGH's `LegacyScrollView`, or RNGH drops the
-relation. Impulse warns in development when it catches this. See
+And the scroll view must be RNGH's `LegacyScrollView` (with RNGH 2, its
+`ScrollView`), or RNGH drops the relation. Impulse warns in development when
+it catches this. See
 [Coexistence](/coexistence).
 
 :::

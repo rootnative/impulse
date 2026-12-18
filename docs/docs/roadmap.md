@@ -88,7 +88,8 @@ The gaps you can hit:
   `ScrollView`.** The ref carries no `handlerTag`, so RNGH
   installs nothing. Impulse warns once in development when it can see the
   problem, which is when the ref is filled before the gesture mounts. A target
-  that mounts later stays silent. Use RNGH's `LegacyScrollView`. See
+  that mounts later stays silent. Use RNGH's `LegacyScrollView`, or with RNGH
+  2 its `ScrollView`. See
   [Coexistence](/coexistence).
 - **A missing `<GestureHandlerRootView>` fails silently on web and in a release
   build.** In development on iOS and Android, RNGH 3 throws an error

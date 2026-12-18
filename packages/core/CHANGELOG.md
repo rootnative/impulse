@@ -4,7 +4,16 @@ All notable changes to `@rootnative/impulse` are documented here. The format fol
 
 ## [Unreleased]
 
-This section holds every change since `0.0.3`.
+This section holds every change since `0.0.4`.
+
+## [0.0.4] - 2026-12-18
+
+Impulse accepts the runtime of Expo SDK 57 again, next to Expo SDK 58 and 59. No API changed.
+
+### Added
+
+- **Impulse accepts the runtime of Expo SDK 57.** The peer ranges take React 19.2.3, React Native 0.86, RNGH 2.32, Reanimated 4.5 and `react-native-worklets` 0.10. Each range has one more part (`react-native ~0.86.0 || ~0.88.0 || ~0.89.0`). Keep Reanimated and worklets on the versions of one SDK: Reanimated 4.5 needs worklets 0.10.
+- **The relation warning names the RNGH 2 fix.** With RNGH 2, the `ScrollView` and `FlatList` of `@rootnative/impulse/gesture-handler` carry a handler tag, and the `Legacy` names don't exist. The warning now says so, next to the RNGH 3 fix.
 
 ## [0.0.3] - 2026-12-17
 
@@ -58,7 +67,8 @@ The first stable version. Impulse gives you one React Native hook for each gestu
 - **A relation target needs a cast** (`as unknown as GestureReference`), because RNGH types it as a ref to a component type.
 - **`useHover` and `useEdgeSwipe` aren't written.**
 
-[unreleased]: https://github.com/rootnative/impulse/compare/core@0.0.3...HEAD
+[unreleased]: https://github.com/rootnative/impulse/compare/core@0.0.4...HEAD
+[0.0.4]: https://github.com/rootnative/impulse/releases/tag/core@0.0.4
 [0.0.3]: https://github.com/rootnative/impulse/releases/tag/core@0.0.3
 [0.0.2]: https://github.com/rootnative/impulse/releases/tag/core@0.0.2
 [0.0.1]: https://github.com/rootnative/impulse/releases/tag/core@0.0.1

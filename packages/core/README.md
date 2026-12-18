@@ -22,7 +22,7 @@ npx expo install @rootnative/impulse react-native-gesture-handler react-native-r
 
 In an Expo app, `npx expo install` picks the peer versions that match your SDK, and `babel-preset-expo` adds the worklets Babel plugin. You don't change Babel. In a bare React Native app, install the four packages with your package manager. Add `react-native-worklets/plugin` as the last Babel plugin. Then run `npx pod-install` for iOS. See [Installation](https://rootnative.org/impulse/installation/).
 
-**Peer dependencies:** `react >=19.3.0`, `react-native ~0.88.0 || ~0.89.0`, `react-native-gesture-handler >=3.3.0 <4.0.0`, `react-native-reanimated ~4.7.0 || ~4.8.0`, `react-native-worklets ~0.13.0 || ~0.14.0`. These are the versions of Expo SDK 58 and Expo SDK 59; an Expo SDK 57 app uses `0.0.0-alpha.1`.
+**Peer dependencies:** `react ~19.2.3 || >=19.3.0 <20.0.0`, `react-native ~0.86.0 || ~0.88.0 || ~0.89.0`, `react-native-gesture-handler ~2.32.0 || >=3.3.0 <4.0.0`, `react-native-reanimated ~4.5.0 || ~4.7.0 || ~4.8.0`, `react-native-worklets ~0.10.0 || ~0.13.0 || ~0.14.0`. These are the versions of Expo SDK 57, 58 and 59.
 
 **Platforms:** iOS and Android are supported. An iOS simulator and an Android emulator drove every intent, and no physical device ran them. Web is partial: `useTap`, `useDoubleTap`, `useLongPress`, and `useDrag` work under a mouse in a desktop browser, and the other four intents aren't checked. Web needs `react-dom` and `react-native-web`. Electron, macOS, and Windows are not tested. See [Platforms](https://rootnative.org/impulse/installation#platforms).
 
@@ -305,7 +305,7 @@ useRawGesture(build, deps, { deferTo: tapRef })     // the other one wins
 
 You can set all three at once. They are independent relations, not a choice of one. The same gesture in two of them warns in development.
 
-**The ref has to belong to a gesture.** RNGH resolves a relation through `ref.current?.handlerTag`. It drops a ref that has no tag, and it doesn't warn. So `blocks` on React Native's own `ScrollView`, or on RNGH 3's `ScrollView`, installs nothing, and the drag and the scroll keep competing for the touch. Import `LegacyScrollView` or `LegacyFlatList` from `@rootnative/impulse/gesture-handler` instead. The `ref` of another Impulse hook always carries a tag. Impulse warns once in development when it catches this, which is when the ref is filled before the gesture mounts. A target that mounts in a later commit stays silent.
+**The ref has to belong to a gesture.** RNGH resolves a relation through `ref.current?.handlerTag`. It drops a ref that has no tag, and it doesn't warn. So `blocks` on React Native's own `ScrollView`, or on RNGH 3's `ScrollView`, installs nothing, and the drag and the scroll keep competing for the touch. Import `LegacyScrollView` or `LegacyFlatList` from `@rootnative/impulse/gesture-handler` instead. With RNGH 2 (Expo SDK 57), import the `ScrollView` or `FlatList` of that subpath: they carry the tag. The `ref` of another Impulse hook always carries a tag. Impulse warns once in development when it catches this, which is when the ref is filled before the gesture mounts. A target that mounts in a later commit stays silent.
 
 ### `useRawGesture` — the escape hatch
 

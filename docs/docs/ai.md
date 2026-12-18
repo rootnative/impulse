@@ -48,7 +48,8 @@ discover those from its own output:
 - RNGH drops a relation against React Native's `ScrollView`, or RNGH 3's own
   `ScrollView`, because the ref carries no `handlerTag`. Use
   `LegacyScrollView` or `LegacyFlatList` from
-  `@rootnative/impulse/gesture-handler`. Impulse warns once in development
+  `@rootnative/impulse/gesture-handler`. With RNGH 2 (Expo SDK 57), use the
+  `ScrollView` or `FlatList` of that subpath. Impulse warns once in development
   when the ref is filled before the gesture mounts. It can't see the case
   where the ref is filled later.
 - A missing `<GestureHandlerRootView>` means gestures never fire. In

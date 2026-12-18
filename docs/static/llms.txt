@@ -24,14 +24,15 @@ and https://rootnative.org/impulse/web
 
 npm install @rootnative/impulse
 
-Peers (Expo SDK 58 or Expo SDK 59): react >=19.3.0, react-native ~0.88.0 ||
-~0.89.0, react-native-gesture-handler >=3.3.0 <4.0.0, react-native-reanimated
-~4.7.0 || ~4.8.0, react-native-worklets ~0.13.0 || ~0.14.0. Keep Reanimated
-and Worklets on the versions of one SDK (4.7 with 0.13, 4.8 with 0.14). An
-Expo SDK 59 app needs 0.0.3 or later. An Expo SDK 57 app uses
-0.0.0-alpha.1. Impulse builds gestures with the RNGH builder API
-(Gesture.Pan()); an RNGH 3 hook gesture (usePanGesture) does not
-compose with an Impulse gesture.
+Peers (Expo SDK 57, 58 or 59): react ~19.2.3 || >=19.3.0 <20.0.0,
+react-native ~0.86.0 || ~0.88.0 || ~0.89.0, react-native-gesture-handler
+~2.32.0 || >=3.3.0 <4.0.0, react-native-reanimated ~4.5.0 || ~4.7.0 ||
+~4.8.0, react-native-worklets ~0.10.0 || ~0.13.0 || ~0.14.0. Keep Reanimated
+and Worklets on the versions of one SDK (4.5 with 0.10, 4.7 with 0.13, 4.8
+with 0.14). An Expo SDK 57 app needs 0.0.4 or later, and an Expo SDK 59 app
+needs 0.0.3 or later. Impulse builds gestures with the RNGH builder API
+(Gesture.Pan()), which RNGH 2 and 3 both have; an RNGH 3 hook gesture
+(usePanGesture) does not compose with an Impulse gesture.
 
 Render a <GestureHandlerRootView> above every component that uses a gesture.
 If it is missing, gestures never fire. RNGH 3 throws in development
@@ -126,7 +127,8 @@ Name another hook's .ref, not its .gesture.
 TRAP: a relation target must carry a handlerTag. React Native's ScrollView has
 none, and neither has RNGH 3's own ScrollView, so RNGH drops the
 relation SILENTLY on every platform. Use LegacyScrollView / LegacyFlatList,
-from @rootnative/impulse/gesture-handler.
+from @rootnative/impulse/gesture-handler. With RNGH 2 (Expo SDK 57), use the
+ScrollView / FlatList of that subpath: they carry the tag.
 
 TRAP: a component ref needs `as unknown as GestureReference`. RNGH types the
 target as a ref to a component type, and ref={} doesn't produce that type.
