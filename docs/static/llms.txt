@@ -19,8 +19,8 @@ and an emulator, no physical device). Web partial: useTap,
 useDoubleTap, useLongPress, useDrag checked under a mouse in a desktop
 browser; usePan, useSwipe, usePinch, useRotate not checked; no automated web
 test. Web needs react-dom and react-native-web. Electron, macOS, Windows: not
-tested. Details: https://rootnative.org/impulse/installation#platforms
-and https://rootnative.org/impulse/web
+tested. Details: https://rootnative.org/impulse/installation/#platforms
+and https://rootnative.org/impulse/web/
 
 npm install @rootnative/impulse
 
