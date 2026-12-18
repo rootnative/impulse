@@ -1,8 +1,6 @@
 import { useMemo } from 'react'
-import {
-  Gesture,
-  type LegacyComposedGesture,
-} from 'react-native-gesture-handler'
+import { Gesture } from 'react-native-gesture-handler'
+import type { LegacyComposedGesture } from '../rngh-types'
 import { warnOnce } from '../internal/warnOnce'
 import { useStableList } from '../internal/useStableList'
 import { type AttachableGesture, type ComposeMode } from '../types'

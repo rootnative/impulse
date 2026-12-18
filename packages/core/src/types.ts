@@ -2,8 +2,8 @@ import { type ComponentProps, type ComponentType, type RefObject } from 'react'
 import {
   type GestureDetector,
   type GestureType,
-  type LegacyComposedGesture,
 } from 'react-native-gesture-handler'
+import type { LegacyComposedGesture } from './rngh-types'
 import { type SharedValue } from 'react-native-reanimated'
 
 /**

@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
-import { Gesture, type LegacyTapGesture } from 'react-native-gesture-handler'
+import { Gesture } from 'react-native-gesture-handler'
+import type { LegacyTapGesture } from '../rngh-types'
 import { useSharedValue } from 'react-native-reanimated'
 import { scheduleOnRN } from 'react-native-worklets'
 import {

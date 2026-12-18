@@ -3,9 +3,9 @@ import {
   Gesture,
   type GestureStateChangeEvent,
   type GestureUpdateEvent,
-  type LegacyPinchGesture,
   type PinchGestureHandlerEventPayload,
 } from 'react-native-gesture-handler'
+import type { LegacyPinchGesture } from '../rngh-types'
 import { useSharedValue, type SharedValue } from 'react-native-reanimated'
 import { scheduleOnRN } from 'react-native-worklets'
 import {

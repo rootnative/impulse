@@ -118,7 +118,7 @@ function isUnresolvable(reference: GestureReference): boolean {
  * passed. Gesture Handler 3's own `ScrollView` and `FlatList` fail the same
  * way: their wrapper hands the ref to React Native's component, so only
  * `LegacyScrollView` and `LegacyFlatList` carry a tag a builder gesture can
- * read.
+ * read. In Gesture Handler 2, `ScrollView` and `FlatList` carry the tag.
  *
  * **Call this from an effect, never during render.** A ref is empty while the
  * component that owns it renders and is filled during the commit, so a check
@@ -165,7 +165,8 @@ export function warnOnUnresolvableReferences(
         'React Native or from Gesture Handler 3: neither puts a handler tag ' +
         'on its ref. Import `LegacyScrollView` or `LegacyFlatList` from ' +
         '`@rootnative/impulse/gesture-handler` and put the ref on that ' +
-        'component instead.',
+        'component instead. With Gesture Handler 2, import `ScrollView` or ' +
+        '`FlatList` from there.',
     )
   }
 }

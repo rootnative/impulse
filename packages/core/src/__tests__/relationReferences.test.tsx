@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type ComponentRef } from 'react'
 import { render, renderHook } from '@testing-library/react-native'
-import { ScrollView, View, type ScrollViewInstance } from 'react-native'
+import { ScrollView, View } from 'react-native'
+import * as GestureHandler from 'react-native-gesture-handler'
 import {
   GestureDetector,
   GestureHandlerRootView,
@@ -10,6 +11,13 @@ import { useDrag } from '../intents/drag'
 import { useTap } from '../intents/tap'
 import { resetWarnings } from '../internal/warnOnce'
 import { type GestureReference } from '../types'
+
+// React Native 0.86 doesn't export `ScrollViewInstance`.
+type ScrollViewInstance = ComponentRef<typeof ScrollView>
+
+// The root `ScrollView` of Gesture Handler 2 carries a tag, so only version 3
+// has the trap.
+const itOnGestureHandler3 = 'LegacyScrollView' in GestureHandler ? it : it.skip
 
 /**
  * The unresolvable-reference warning, tested through the hooks rather than
@@ -134,30 +142,33 @@ describe('relation references', () => {
       expect(message).toContain('@rootnative/impulse/gesture-handler')
     })
 
-    it("for a ref to Gesture Handler 3's own ScrollView", () => {
-      // The trap of the move to Gesture Handler 3. Its root `ScrollView` is
-      // the hook-API wrapper, which hands the ref to React Native's component
-      // and never adds a tag, so a builder relation drops it just the same.
-      function WithV3ScrollView() {
-        const scrollRef = useRef<ScrollViewInstance>(null)
-        const drag = useDrag({
-          deferTo: scrollRef as unknown as GestureReference,
-        })
+    itOnGestureHandler3(
+      "for a ref to Gesture Handler 3's own ScrollView",
+      () => {
+        // The trap of the move to Gesture Handler 3. Its root `ScrollView` is
+        // the hook-API wrapper, which hands the ref to React Native's component
+        // and never adds a tag, so a builder relation drops it just the same.
+        function WithV3ScrollView() {
+          const scrollRef = useRef<ScrollViewInstance>(null)
+          const drag = useDrag({
+            deferTo: scrollRef as unknown as GestureReference,
+          })
 
-        return (
-          <GestureHandlerScrollView ref={scrollRef}>
-            <GestureDetector gesture={drag.gesture}>
-              <View />
-            </GestureDetector>
-          </GestureHandlerScrollView>
-        )
-      }
+          return (
+            <GestureHandlerScrollView ref={scrollRef}>
+              <GestureDetector gesture={drag.gesture}>
+                <View />
+              </GestureDetector>
+            </GestureHandlerScrollView>
+          )
+        }
 
-      render(<WithV3ScrollView />, { wrapper: GestureHandlerRootView })
+        render(<WithV3ScrollView />, { wrapper: GestureHandlerRootView })
 
-      expect(warn).toHaveBeenCalledTimes(1)
-      expect(warn.mock.calls[0]?.[0]).toContain('`LegacyScrollView`')
-    })
+        expect(warn).toHaveBeenCalledTimes(1)
+        expect(warn.mock.calls[0]?.[0]).toContain('`LegacyScrollView`')
+      },
+    )
 
     it('once, however many times the hook re-renders', () => {
       function WithScrollView({ id }: { id: number }) {

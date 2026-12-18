@@ -2,9 +2,9 @@ import { useMemo } from 'react'
 import {
   Gesture,
   type GestureStateChangeEvent,
-  type LegacyLongPressGesture,
   type LongPressGestureHandlerEventPayload,
 } from 'react-native-gesture-handler'
+import type { LegacyLongPressGesture } from '../rngh-types'
 import { useSharedValue } from 'react-native-reanimated'
 import { scheduleOnRN } from 'react-native-worklets'
 import {

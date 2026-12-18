@@ -3,9 +3,9 @@ import {
   Gesture,
   type GestureStateChangeEvent,
   type GestureUpdateEvent,
-  type LegacyRotationGesture,
   type RotationGestureHandlerEventPayload,
 } from 'react-native-gesture-handler'
+import type { LegacyRotationGesture } from '../rngh-types'
 import { useSharedValue, type SharedValue } from 'react-native-reanimated'
 import { scheduleOnRN } from 'react-native-worklets'
 import {
