@@ -1,6 +1,6 @@
 {
   "name": "@rootnative/impulse",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Declarative gestures for React Native, built on Gesture Handler.",
   "license": "MIT",
   "author": "RootNative",
