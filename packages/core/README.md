@@ -24,7 +24,7 @@ In an Expo app, `npx expo install` picks the peer versions that match your SDK, 
 
 **Peer dependencies:** `react ~19.2.3 || >=19.3.0 <20.0.0`, `react-native ~0.86.0 || ~0.88.0 || ~0.89.0`, `react-native-gesture-handler ~2.32.0 || >=3.3.0 <4.0.0`, `react-native-reanimated ~4.5.0 || ~4.7.0 || ~4.8.0`, `react-native-worklets ~0.10.0 || ~0.13.0 || ~0.14.0`. These are the versions of Expo SDK 57, 58 and 59.
 
-**Platforms:** iOS and Android are supported. An iOS simulator and an Android emulator drove every intent, and no physical device ran them. Web is partial: `useTap`, `useDoubleTap`, `useLongPress`, and `useDrag` work under a mouse in a desktop browser, and the other four intents aren't checked. Web needs `react-dom` and `react-native-web`. Electron, macOS, and Windows are not tested. See [Platforms](https://rootnative.org/impulse/installation#platforms).
+**Platforms:** iOS and Android are supported. An iOS simulator and an Android emulator drove every intent, and no physical device ran them. Web is partial: `useTap`, `useDoubleTap`, `useLongPress`, and `useDrag` work under a mouse in a desktop browser, and the other four intents aren't checked. Web needs `react-dom` and `react-native-web`. Electron, macOS, and Windows are not tested. See [Platforms](https://rootnative.org/impulse/installation/#platforms).
 
 Wrap your app in `<GestureHandlerRootView>`. Without it a gesture never fires. In development on iOS and Android, RNGH 3 throws an error that names the root view. On web and in a release build, nothing happens and nothing logs.
 
@@ -138,7 +138,7 @@ const hold = useLongPress({
 | Option | Default | Note |
 | --- | --- | --- |
 | `minDuration` | `500` ms | RNGH's own default, restated. Below about 200 ms you can't tell it from a held tap. |
-| `maxDistance` | `10` points | RNGH's own default. RNGH documents it as a bound on the **wait**, not the hold. On the web, a move past it during a hold cancels the press. Native isn't checked. See [`maxDistance` differs by platform](https://rootnative.org/impulse/use-long-press#maxdistance-differs-by-platform). |
+| `maxDistance` | `10` points | RNGH's own default. RNGH documents it as a bound on the **wait**, not the hold. On the web, a move past it during a hold cancels the press. Native isn't checked. See [`maxDistance` differs by platform](https://rootnative.org/impulse/use-long-press/#maxdistance-differs-by-platform). |
 
 **Hold, then drag.** RNGH has no "activate after this one activates" relation, so it is two gestures and a gate. Run them `alongside` each other. Let the worklets of the drag read `hold.isActive`. Raise the `threshold` of the drag too, or the drag activates before the press does.
 
@@ -362,7 +362,7 @@ Render a component that holds a `<GestureDetector>` inside `<GestureHandlerRootV
 
 ## Documentation
 
-**[rootnative.org/impulse](https://rootnative.org/impulse/)**: installation, a page per intent hook, composition, coexistence, threads and callbacks, and the [web behaviour](https://rootnative.org/impulse/web) of each intent. The example app runs in a browser at [/impulse/example/](https://rootnative.org/impulse/example/).
+**[rootnative.org/impulse](https://rootnative.org/impulse/)**: installation, a page per intent hook, composition, coexistence, threads and callbacks, and the [web behaviour](https://rootnative.org/impulse/web/) of each intent. The example app runs in a browser at [/impulse/example/](https://rootnative.org/impulse/example/).
 
 The [repository README](https://github.com/rootnative/impulse) carries the design principles, the boundary with `@rootnative/inertia`, and the roadmap.
 
