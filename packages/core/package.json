@@ -24,7 +24,10 @@
     "double-tap",
     "long-press",
     "expo",
-    "declarative"
+    "declarative",
+    "gestures",
+    "reanimated",
+    "web"
   ],
   "type": "module",
   "sideEffects": false,
