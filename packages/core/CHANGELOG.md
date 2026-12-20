@@ -6,6 +6,10 @@ All notable changes to `@rootnative/impulse` are documented here. The format fol
 
 This section holds every change since `0.0.4`.
 
+### Added
+
+- **A "Drag in a zoomed view" recipe on the `useDrag` page.** `useDrag` has no scale: its translation and position are in screen points. The recipe keeps the position of the item in canvas units, divides the translation by the zoom, and clamps in canvas units. No code changed.
+
 ### Fixed
 
 - **The docs say what a gesture that is off does to the gestures it `blocks`.** They run as if it failed, so a drag with `enabled: false` doesn't hold back a scroll view or a pan that it blocks. The `enabled` doc comment of each intent hook, its row on each hook's page, and the coexistence page say so. The "Drag only the selected item" recipe drops its conditional `blocks`: plain `blocks` works. No code changed.

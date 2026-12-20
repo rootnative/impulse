@@ -1197,6 +1197,44 @@ const drag = useDrag({
 A drag on an item that isn't selected then goes to `canvasPan`. A tap can still
 select the item: put the tap on a `Pressable` or a [`useTap`](/use-tap).
 
+## Drag in a zoomed view
+
+`useDrag` has no scale. `translation` is in screen points, and so are `x`, `y`,
+`bounds`, `elastic` and `initial`. Inside a canvas that a pinch scaled, an item
+moves in canvas units, so it moves too far at a zoom below 1. Keep the position
+of the item yourself, and divide the translation by the zoom:
+
+```tsx
+const zoom = useSharedValue(1) // the scale of the canvas, for example from usePinch
+const itemX = useSharedValue(0)
+const itemY = useSharedValue(0)
+const startX = useSharedValue(0)
+const startY = useSharedValue(0)
+
+const drag = useDrag({
+  onBegin: () => {
+    'worklet'
+    startX.value = itemX.value
+    startY.value = itemY.value
+  },
+  onUpdate: ({ translation }) => {
+    'worklet'
+    const x = startX.value + translation.x / zoom.value
+    const y = startY.value + translation.y / zoom.value
+    itemX.value = Math.min(Math.max(x, 0), CANVAS_WIDTH)
+    itemY.value = Math.min(Math.max(y, 0), CANVAS_HEIGHT)
+  },
+})
+```
+
+Move the item with `itemX` and `itemY`, not with `drag.x` and `drag.y`. Clamp in
+canvas units yourself, because `bounds` is in screen points. Divide `velocity`
+by the zoom too when a release animation reads it.
+
+A check in Chromium at a zoom of 0.75 shows the screen units: with the
+division, the item follows the pointer 1:1. The units on iOS and Android
+aren't measured.
+
 ## The cancel path
 
 `onDragEnd` fires on both endings, and `cancelled` says which. `true` means the
