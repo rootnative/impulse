@@ -1,5 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/rootnative/impulse",
+  "public_key": "pk_oqlIeDoUdiIjK1KEjhKWv",
   "projectTitle": "Impulse by Root Native",
   "description": "Declarative gestures for React Native, built on Gesture Handler. The npm package is @rootnative/impulse.",
   "folders": ["docs/docs", "packages"],
