@@ -495,7 +495,7 @@ return (
 | `maxDuration` | `number` | `500` | How long the finger may stay down, in ms. After that, the gesture **fails** and doesn't fire. A long press in a race can then take the touch. |
 | `maxDistance` | `number` | `10` | How far the finger may travel, in points. A larger value accepts a less precise tap, and makes it harder for a drag in the same view to win. |
 | `hitSlop` | `HitSlop` | — | Extra touchable area. An inline object is fine. Impulse doesn't rebuild the gesture when the contents are the same. |
-| `enabled` | `boolean` | `true` | Use this instead of unmounting the detector. A disabled gesture keeps its identity and its relations. |
+| `enabled` | `boolean` | `true` | Use this instead of unmounting the detector. A disabled gesture keeps its identity and its relations. While it's off, the gestures it `blocks` run as if it failed. |
 | `onTap` | `(event, { cancelled }) => void` | — | **JS thread.** The tap ended. `cancelled` says how. See below. |
 | `onBegin` | `(event) => void` | — | **Worklet.** The finger went down and the gesture is a candidate. |
 | `onFinalize` | `(event, success) => void` | — | **Worklet.** The gesture is over, recognized or not. |
@@ -664,7 +664,7 @@ half**, and it has its own section below.
 | `maxDelay` | `number` | `500` | The gap allowed between the two taps, in ms. **This is the latency a composed single tap pays.** |
 | `maxDistance` | `number` | `10` | How far the finger may travel **within** a tap. It doesn't limit how far the second tap lands from the first. |
 | `hitSlop` | `HitSlop` | — | Extra touchable area. |
-| `enabled` | `boolean` | `true` | Keeps identity and relations while off. |
+| `enabled` | `boolean` | `true` | Keeps identity and relations while off. While it's off, the gestures it `blocks` run as if it failed. |
 | `onDoubleTap` | `(event, { cancelled }) => void` | — | **JS thread.** The double tap ended. `cancelled` says how. See below. |
 | `onBegin` | `(event) => void` | — | **Worklet.** Fires once for the pair, on the first touch. |
 | `onFinalize` | `(event, success) => void` | — | **Worklet.** The gesture is over, recognized or not. |
@@ -849,7 +849,7 @@ still down, and the haptic fires then too.
 | `maxDistance` | `number` | `10` | How far the finger may travel, in points. **Read the platform note below.** This doesn't mean the same thing on every platform. |
 | `pointers` | `number` | — | How many fingers. Unset leaves RNGH's default. |
 | `hitSlop` | `HitSlop` | — | Extra touchable area. |
-| `enabled` | `boolean` | `true` | Keeps identity and relations while off. |
+| `enabled` | `boolean` | `true` | Keeps identity and relations while off. While it's off, the gestures it `blocks` run as if it failed. |
 | `onLongPress` | `(event) => void` | — | **JS thread.** Recognized, finger still down. |
 | `onLongPressEnd` | `(event, { cancelled }) => void` | — | **JS thread.** A recognized press ended. `cancelled` says how. See below. |
 | `onBegin` | `(event) => void` | — | **Worklet.** Touch down, candidate only. |
@@ -1066,7 +1066,7 @@ from where the first stopped.
 | `initial` | `Point` | `{ x: 0, y: 0 }` | Read **once**, at mount. Write `drag.x.value` to move it later. |
 | `pointers` | `number` | — | Unset leaves RNGH's one-to-ten range. Setting it fixes the count exactly. |
 | `hitSlop` | `HitSlop` | — | Extra touchable area. |
-| `enabled` | `boolean` | `true` | Keeps identity and relations while off. |
+| `enabled` | `boolean` | `true` | Keeps identity and relations while off. While it's off, the gestures it `blocks` run as if it failed. |
 | `onDragStart` | `(event) => void` | — | **JS thread.** The finger passed `threshold`. The drag now owns the touch. |
 | `onDragEnd` | `(event, { cancelled }) => void` | — | **JS thread.** The drag ended. `cancelled` says how. See below. |
 | `onBegin` | `(event) => void` | — | **Worklet.** Touch down, candidate only. |
@@ -1183,14 +1183,14 @@ in `onFinalize`, which runs on both paths.
 
 ## Drag only the selected item
 
-Turn the drag off with `enabled` while the item isn't selected. A gesture that
-is off keeps its relations, so drop them too. Then the gesture behind the item
-never depends on a drag that is off:
+Turn the drag off with `enabled` while the item isn't selected. A drag that is
+off doesn't hold back the gestures it `blocks`: they run as if it failed. So
+you can keep `blocks` as it is:
 
 ```tsx
 const drag = useDrag({
   enabled: selected,
-  blocks: selected ? canvasPan.ref : [],
+  blocks: canvasPan.ref,
 })
 ```
 
@@ -1294,7 +1294,7 @@ a value, or feed a number that Impulse must not clamp.
 | `failOffset` | `number` | — | Cross-axis movement that makes the pan **give up**. Ignored when `axis` is `'both'`. |
 | `pointers` | `number` | — | Unset leaves RNGH's one-to-ten range. Setting it fixes the count exactly. |
 | `hitSlop` | `HitSlop` | — | Extra touchable area. |
-| `enabled` | `boolean` | `true` | Keeps identity and relations while off. |
+| `enabled` | `boolean` | `true` | Keeps identity and relations while off. While it's off, the gestures it `blocks` run as if it failed. |
 | `onPanStart` | `(event) => void` | — | **JS thread.** The finger passed `threshold`. The pan now owns the touch. |
 | `onPanEnd` | `(event, { cancelled }) => void` | — | **JS thread.** The pan ended. `cancelled` says how. |
 | `onBegin` | `(event) => void` | — | **Worklet.** Touch down, candidate only. |
@@ -1460,7 +1460,7 @@ speed along the dominant axis decide whether the swipe counted.
 | `failOffset` | `number` | — | Cross-axis movement that makes the swipe give up. Ignored for a mixed `directions` list. |
 | `pointers` | `number` | — | Unset leaves RNGH's one-to-ten range. |
 | `hitSlop` | `HitSlop` | — | Extra touchable area. |
-| `enabled` | `boolean` | `true` | Keeps identity and relations while off. |
+| `enabled` | `boolean` | `true` | Keeps identity and relations while off. While it's off, the gestures it `blocks` run as if it failed. |
 | `onSwipe` | `(event) => void` | — | **JS thread.** The swipe committed. `event.direction` is never `null`. |
 | `onSwipeEnd` | `(event, { cancelled }) => void` | — | **JS thread.** Every release of an activated swipe, committed or not. |
 | `onBegin` | `(event) => void` | — | **Worklet.** Touch down, candidate only. |
@@ -1663,7 +1663,7 @@ want the raw gesture, not the value.
 | `max` | `number` | — | The largest scale. Unset is unbounded. |
 | `elastic` | `number` | `0` | How much of the pull past an end reaches `scale`. `0` stops at the end. `1` ignores the end. |
 | `hitSlop` | `HitSlop` | — | Extra touchable area. |
-| `enabled` | `boolean` | `true` | Keeps identity and relations while off. |
+| `enabled` | `boolean` | `true` | Keeps identity and relations while off. While it's off, the gestures it `blocks` run as if it failed. |
 | `onPinchStart` | `(event) => void` | — | **JS thread.** The pinch now owns the touch. |
 | `onPinchEnd` | `(event, { cancelled }) => void` | — | **JS thread.** The pinch ended. `cancelled` says how. |
 | `onBegin` | `(event) => void` | — | **Worklet.** Touch down, candidate only. |
@@ -1894,7 +1894,7 @@ want the raw turn, not the total.
 | `max` | `number` | — | The largest angle. Unset is unbounded. |
 | `elastic` | `number` | `0` | How much of the turn past an end reaches `angle`. `0` stops at the end. `1` ignores the end. |
 | `hitSlop` | `HitSlop` | — | Extra touchable area. |
-| `enabled` | `boolean` | `true` | Keeps identity and relations while off. |
+| `enabled` | `boolean` | `true` | Keeps identity and relations while off. While it's off, the gestures it `blocks` run as if it failed. |
 | `onRotateStart` | `(event) => void` | — | **JS thread.** The rotation now owns the touch. |
 | `onRotateEnd` | `(event, { cancelled }) => void` | — | **JS thread.** The rotation ended. `cancelled` says how. |
 | `onBegin` | `(event) => void` | — | **Worklet.** Touch down, candidate only. |
@@ -2192,6 +2192,11 @@ const hold = useLongPress({ alongside: drag.ref })        // both recognize
 
 Each option maps to exactly one RNGH relation. The name says what happens, not
 what it calls.
+
+A gesture that is off (`enabled: false`) keeps its relations, but it doesn't
+hold back the gestures it `blocks`: they run as if it failed. A check on an
+iOS simulator and an Android emulator shows this for a scroll view and for a
+gesture of another detector. Chromium agrees for the gesture.
 
 > **DANGER — `blocks` and `deferTo` are the same relation, read from opposite ends**
 >

@@ -52,7 +52,7 @@ want the raw gesture, not the value.
 | `max` | `number` | — | The largest scale. Unset is unbounded. |
 | `elastic` | `number` | `0` | How much of the pull past an end reaches `scale`. `0` stops at the end. `1` ignores the end. |
 | `hitSlop` | `HitSlop` | — | Extra touchable area. |
-| `enabled` | `boolean` | `true` | Keeps identity and relations while off. |
+| `enabled` | `boolean` | `true` | Keeps identity and relations while off. While it's off, the gestures it `blocks` run as if it failed. |
 | `onPinchStart` | `(event) => void` | — | **JS thread.** The pinch now owns the touch. |
 | `onPinchEnd` | `(event, { cancelled }) => void` | — | **JS thread.** The pinch ended. `cancelled` says how. |
 | `onBegin` | `(event) => void` | — | **Worklet.** Touch down, candidate only. |

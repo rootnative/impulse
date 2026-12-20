@@ -63,7 +63,7 @@ want the raw turn, not the total.
 | `max` | `number` | — | The largest angle. Unset is unbounded. |
 | `elastic` | `number` | `0` | How much of the turn past an end reaches `angle`. `0` stops at the end. `1` ignores the end. |
 | `hitSlop` | `HitSlop` | — | Extra touchable area. |
-| `enabled` | `boolean` | `true` | Keeps identity and relations while off. |
+| `enabled` | `boolean` | `true` | Keeps identity and relations while off. While it's off, the gestures it `blocks` run as if it failed. |
 | `onRotateStart` | `(event) => void` | — | **JS thread.** The rotation now owns the touch. |
 | `onRotateEnd` | `(event, { cancelled }) => void` | — | **JS thread.** The rotation ended. `cancelled` says how. |
 | `onBegin` | `(event) => void` | — | **Worklet.** Touch down, candidate only. |

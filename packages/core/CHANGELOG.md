@@ -6,6 +6,10 @@ All notable changes to `@rootnative/impulse` are documented here. The format fol
 
 This section holds every change since `0.0.4`.
 
+### Fixed
+
+- **The docs say what a gesture that is off does to the gestures it `blocks`.** They run as if it failed, so a drag with `enabled: false` doesn't hold back a scroll view or a pan that it blocks. The `enabled` doc comment of each intent hook, its row on each hook's page, and the coexistence page say so. The "Drag only the selected item" recipe drops its conditional `blocks`: plain `blocks` works. No code changed.
+
 ## [0.0.4] - 2026-12-18
 
 Impulse accepts the runtime of Expo SDK 57 again, next to Expo SDK 58 and 59. No API changed.

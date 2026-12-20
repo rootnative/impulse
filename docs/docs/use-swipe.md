@@ -41,7 +41,7 @@ speed along the dominant axis decide whether the swipe counted.
 | `failOffset` | `number` | — | Cross-axis movement that makes the swipe give up. Ignored for a mixed `directions` list. |
 | `pointers` | `number` | — | Unset leaves RNGH's one-to-ten range. |
 | `hitSlop` | `HitSlop` | — | Extra touchable area. |
-| `enabled` | `boolean` | `true` | Keeps identity and relations while off. |
+| `enabled` | `boolean` | `true` | Keeps identity and relations while off. While it's off, the gestures it `blocks` run as if it failed. |
 | `onSwipe` | `(event) => void` | — | **JS thread.** The swipe committed. `event.direction` is never `null`. |
 | `onSwipeEnd` | `(event, { cancelled }) => void` | — | **JS thread.** Every release of an activated swipe, committed or not. |
 | `onBegin` | `(event) => void` | — | **Worklet.** Touch down, candidate only. |

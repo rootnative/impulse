@@ -32,7 +32,7 @@ half**, and it has its own section below.
 | `maxDelay` | `number` | `500` | The gap allowed between the two taps, in ms. **This is the latency a composed single tap pays.** |
 | `maxDistance` | `number` | `10` | How far the finger may travel **within** a tap. It doesn't limit how far the second tap lands from the first. |
 | `hitSlop` | `HitSlop` | — | Extra touchable area. |
-| `enabled` | `boolean` | `true` | Keeps identity and relations while off. |
+| `enabled` | `boolean` | `true` | Keeps identity and relations while off. While it's off, the gestures it `blocks` run as if it failed. |
 | `onDoubleTap` | `(event, { cancelled }) => void` | — | **JS thread.** The double tap ended. `cancelled` says how. See below. |
 | `onBegin` | `(event) => void` | — | **Worklet.** Fires once for the pair, on the first touch. |
 | `onFinalize` | `(event, success) => void` | — | **Worklet.** The gesture is over, recognized or not. |

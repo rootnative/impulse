@@ -98,7 +98,8 @@ export interface UseDoubleTapOptions extends GestureMemoOptions {
    *
    * Prefer this over unmounting the `<GestureDetector>`: a disabled gesture
    * keeps its identity and its relations, so re-enabling it does not
-   * re-attach anything.
+   * re-attach anything. While it's off, it doesn't hold back the gestures it
+   * `blocks`: they run as if it failed.
    */
   enabled?: boolean
   /**

@@ -28,6 +28,11 @@ const hold = useLongPress({ alongside: drag.ref })        // both recognize
 Each option maps to exactly one RNGH relation. The name says what happens, not
 what it calls.
 
+A gesture that is off (`enabled: false`) keeps its relations, but it doesn't
+hold back the gestures it `blocks`: they run as if it failed. A check on an
+iOS simulator and an Android emulator shows this for a scroll view and for a
+gesture of another detector. Chromium agrees for the gesture.
+
 :::danger `blocks` and `deferTo` are the same relation, read from opposite ends
 
 That is why RNGH's names for them are easy to swap by accident. A wrong choice

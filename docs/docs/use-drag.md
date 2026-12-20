@@ -54,7 +54,7 @@ The names collide. The products don't.
 | `initial` | `Point` | `{ x: 0, y: 0 }` | Read **once**, at mount. Write `drag.x.value` to move it later. |
 | `pointers` | `number` | — | Unset leaves RNGH's one-to-ten range. Setting it fixes the count exactly. |
 | `hitSlop` | `HitSlop` | — | Extra touchable area. |
-| `enabled` | `boolean` | `true` | Keeps identity and relations while off. |
+| `enabled` | `boolean` | `true` | Keeps identity and relations while off. While it's off, the gestures it `blocks` run as if it failed. |
 | `onDragStart` | `(event) => void` | — | **JS thread.** The finger passed `threshold`. The drag now owns the touch. |
 | `onDragEnd` | `(event, { cancelled }) => void` | — | **JS thread.** The drag ended. `cancelled` says how. See below. |
 | `onBegin` | `(event) => void` | — | **Worklet.** Touch down, candidate only. |
@@ -179,14 +179,14 @@ in `onFinalize`, which runs on both paths.
 
 ## Drag only the selected item
 
-Turn the drag off with `enabled` while the item isn't selected. A gesture that
-is off keeps its relations, so drop them too. Then the gesture behind the item
-never depends on a drag that is off:
+Turn the drag off with `enabled` while the item isn't selected. A drag that is
+off doesn't hold back the gestures it `blocks`: they run as if it failed. So
+you can keep `blocks` as it is:
 
 ```tsx
 const drag = useDrag({
   enabled: selected,
-  blocks: selected ? canvasPan.ref : [],
+  blocks: canvasPan.ref,
 })
 ```
 

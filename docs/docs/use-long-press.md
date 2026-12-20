@@ -32,7 +32,7 @@ still down, and the haptic fires then too.
 | `maxDistance` | `number` | `10` | How far the finger may travel, in points. **Read the platform note below.** This doesn't mean the same thing on every platform. |
 | `pointers` | `number` | — | How many fingers. Unset leaves RNGH's default. |
 | `hitSlop` | `HitSlop` | — | Extra touchable area. |
-| `enabled` | `boolean` | `true` | Keeps identity and relations while off. |
+| `enabled` | `boolean` | `true` | Keeps identity and relations while off. While it's off, the gestures it `blocks` run as if it failed. |
 | `onLongPress` | `(event) => void` | — | **JS thread.** Recognized, finger still down. |
 | `onLongPressEnd` | `(event, { cancelled }) => void` | — | **JS thread.** A recognized press ended. `cancelled` says how. See below. |
 | `onBegin` | `(event) => void` | — | **Worklet.** Touch down, candidate only. |
