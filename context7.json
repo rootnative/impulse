@@ -1,15 +1,5 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "url": "https://context7.com/rootnative/impulse",
-  "public_key": "pk_oqlIeDoUdiIjK1KEjhKWv",
-  "projectTitle": "Impulse by Root Native",
-  "description": "Declarative gestures for React Native, built on Gesture Handler. The npm package is @rootnative/impulse.",
-  "folders": ["docs/docs", "packages"],
-  "excludeFiles": ["CHANGELOG.md", "llms.txt", "llms-full.txt"],
-  "rules": [
-    "Render a GestureHandlerRootView above every component that uses an Impulse gesture. Without it, gestures never fire.",
-    "In Jest, render with { wrapper: GestureHandlerRootView }.",
-    "Keep react-native-reanimated and react-native-worklets on the versions of one Expo SDK.",
-    "Don't compose an Impulse gesture with a Gesture Handler 3 hook gesture, such as usePanGesture: they don't compose."
-  ]
+  "public_key": "pk_oqlIeDoUdiIjK1KEjhKWv"
 }
