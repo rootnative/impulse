@@ -95,6 +95,7 @@ Two taps in quick succession. It shares the payload and the `maxDistance` of `us
 ```tsx
 import { GestureDetector, useDoubleTap, useGestures, useTap } from '@rootnative/impulse'
 
+// maxDelay is 500 ms by default. 250 halves the wait of the single tap.
 const double = useDoubleTap({ maxDelay: 250, onDoubleTap: zoomIn })
 const tap = useTap({ onTap: select })
 

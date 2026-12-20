@@ -126,6 +126,7 @@ double-tap tolerance.
 This is the composition that makes both work.
 
 ```tsx
+// maxDelay is 500 ms by default. 250 halves the wait of the single tap.
 const double = useDoubleTap({ maxDelay: 250, onDoubleTap: zoomIn })
 const tap = useTap({ onTap: select })
 
