@@ -4,7 +4,11 @@ All notable changes to `@rootnative/impulse` are documented here. The format fol
 
 ## [Unreleased]
 
-This section holds every change since `0.0.4`.
+This section holds every change since `0.0.5`.
+
+## [0.0.5] - 2026-12-21
+
+A docs release, with no change to the code. The docs say what a gesture that is off does to the gestures it `blocks`, and they add a recipe for a drag in a zoomed view.
 
 ### Added
 
@@ -75,7 +79,8 @@ The first stable version. Impulse gives you one React Native hook for each gestu
 - **A relation target needs a cast** (`as unknown as GestureReference`), because RNGH types it as a ref to a component type.
 - **`useHover` and `useEdgeSwipe` aren't written.**
 
-[unreleased]: https://github.com/rootnative/impulse/compare/core@0.0.4...HEAD
+[unreleased]: https://github.com/rootnative/impulse/compare/core@0.0.5...HEAD
+[0.0.5]: https://github.com/rootnative/impulse/releases/tag/core@0.0.5
 [0.0.4]: https://github.com/rootnative/impulse/releases/tag/core@0.0.4
 [0.0.3]: https://github.com/rootnative/impulse/releases/tag/core@0.0.3
 [0.0.2]: https://github.com/rootnative/impulse/releases/tag/core@0.0.2
