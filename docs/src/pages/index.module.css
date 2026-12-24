@@ -694,7 +694,7 @@
 
 @media (max-width: 640px) {
   .hero {
-    padding: 2.5rem 1.25rem;
+    padding: 2.5rem 1.25rem 4.5rem;
   }
 
   .heroTitle {
