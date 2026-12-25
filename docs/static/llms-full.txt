@@ -2572,7 +2572,7 @@ The same mistake fails in a different way on each platform:
 | Platform | What you see |
 | --- | --- |
 | Web | `Cannot access 'clamp' before initialization` when the module loads. The whole app can go blank. A minified build shows a short name, such as `'p'`. |
-| iOS, Android | Nothing at load. `clamp` is `undefined`, and the call fails when the worklet runs, for example on the first drag. |
+| iOS, Android | Nothing at load. `clamp` is `undefined`, and the call fails when the worklet runs, for example on the first drag. The app can close with no error in the Metro log. |
 
 On iOS and Android, Impulse warns once in development, before the first touch.
 The warning names the hook, the callback, the helper, and the worklet that
