@@ -101,6 +101,9 @@ Worklets: onBegin, onUpdate, onFinalize. Mark them with 'worklet'. A plain
 function there makes Impulse warn once in development, and the warning names
 the hook and the callback. Without the directive, the first touch that
 reaches the phase throws "Tried to synchronously call a Remote Function".
+Define each helper worklet above the worklet that calls it: a worklet isn't
+hoisted. The wrong order throws at load on web. On iOS and Android the helper
+is undefined, and Impulse warns once in development and names it.
 Worklets are direct gesture dependencies, so keep their identity stable. An
 inline worklet rebuilds the gesture on every render. An inline JS-thread
 callback doesn't.

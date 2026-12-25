@@ -2574,6 +2574,13 @@ The same mistake fails in a different way on each platform:
 | Web | `Cannot access 'clamp' before initialization` when the module loads. The whole app can go blank. A minified build shows a short name, such as `'p'`. |
 | iOS, Android | Nothing at load. `clamp` is `undefined`, and the call fails when the worklet runs, for example on the first drag. |
 
+On iOS and Android, Impulse warns once in development, before the first touch.
+The warning names the hook, the callback, the helper, and the worklet that
+calls it. It covers `onBegin`, `onUpdate`, `onFinalize`, and the worklets they
+capture. It stays silent when the worklet tests the value first, for example
+with `onChange?.()`. It can't see your own `useAnimatedStyle`, or a gesture
+from [`useRawGesture`](/raw-gestures).
+
 To fix it, put the helper first. This component runs on iOS, Android, and web:
 
 ```tsx

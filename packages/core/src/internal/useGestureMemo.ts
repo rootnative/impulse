@@ -12,6 +12,7 @@ import {
   warnOnPlainPhaseCallbacks,
   type PhaseCallbacks,
 } from './phaseCallbacks'
+import { warnOnUndefinedCaptures } from './undefinedCaptures'
 import { useStableList } from './useStableList'
 
 /** What every hook built on this helper accepts on top of its own options. */
@@ -128,7 +129,9 @@ export function useGestureMemo<G extends GestureType>(
   }, [alongside, blocks, deferTo, hookName])
 
   useEffect(() => {
-    warnOnPlainPhaseCallbacks({ onBegin, onUpdate, onFinalize }, hookName)
+    const callbacks = { onBegin, onUpdate, onFinalize }
+    warnOnPlainPhaseCallbacks(callbacks, hookName)
+    warnOnUndefinedCaptures(callbacks, hookName)
   }, [onBegin, onUpdate, onFinalize, hookName])
 
   // The result object is memoised too, so a consumer can put the whole hook

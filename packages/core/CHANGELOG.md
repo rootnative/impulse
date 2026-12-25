@@ -6,6 +6,11 @@ All notable changes to `@rootnative/impulse` are documented here. The format fol
 
 This section holds every change since `0.0.5`.
 
+### Added
+
+- **A development warning for a worklet helper that is `undefined`.** JavaScript doesn't hoist a worklet, so a worklet above its helper captures `undefined`, and iOS and Android throw only when the call runs. Impulse now checks `onBegin`, `onUpdate`, `onFinalize`, and the worklets they capture. It warns once and names the hook, the callback, and the helper. A call that tests the value first, such as `onChange?.()`, gives no warning.
+- **The docs explain the declaration order of worklets.** The threads page shows the wrong order, the error on each platform, and the fix. The testing page says why a Jest pass doesn't prove that the order is correct.
+
 ## [0.0.5] - 2026-12-21
 
 A docs release, with no change to the code. The docs say what a gesture that is off does to the gestures it `blocks`, and they add a recipe for a drag in a zoomed view.
