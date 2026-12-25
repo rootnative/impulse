@@ -113,6 +113,101 @@ that name from `react-native-worklets` and marks the re-export deprecated.
 
 :::
 
+## Define a helper before the worklet that calls it
+
+JavaScript hoists a function declaration, so you can usually call a function
+above the line that defines it. **A worklet isn't hoisted.** The Worklets
+Babel plugin turns it into a variable, and each worklet captures its helpers
+at the moment it's created.
+
+```tsx
+// Wrong: `fadeFor` captures `clamp` before `clamp` exists.
+function fadeFor(x: number) {
+  'worklet'
+  return 1 - clamp(Math.abs(x) / 200)
+}
+
+function clamp(value: number) {
+  'worklet'
+  return Math.min(Math.max(value, 0), 1)
+}
+```
+
+The same mistake fails in a different way on each platform:
+
+| Platform | What you see |
+| --- | --- |
+| Web | `Cannot access 'clamp' before initialization` when the module loads. The whole app can go blank. A minified build shows a short name, such as `'p'`. |
+| iOS, Android | Nothing at load. `clamp` is `undefined`, and the call fails when the worklet runs, for example on the first drag. |
+
+To fix it, put the helper first. This component runs on iOS, Android, and web:
+
+```tsx
+import { StyleSheet } from 'react-native'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+} from 'react-native-reanimated'
+import { GestureDetector, useDrag } from '@rootnative/impulse'
+
+// Right: `clamp` exists when `fadeFor` captures it.
+function clamp(value: number) {
+  'worklet'
+  return Math.min(Math.max(value, 0), 1)
+}
+
+function fadeFor(x: number) {
+  'worklet'
+  return 1 - clamp(Math.abs(x) / 200)
+}
+
+export default function App() {
+  const opacity = useSharedValue(1)
+  const drag = useDrag({
+    axis: 'x',
+    onUpdate: (event) => {
+      'worklet'
+      opacity.value = fadeFor(event.translation.x)
+    },
+  })
+
+  const style = useAnimatedStyle(() => ({
+    opacity: opacity.value,
+    transform: [{ translateX: drag.x.value }],
+  }))
+
+  return (
+    <GestureHandlerRootView style={styles.root}>
+      <GestureDetector gesture={drag.gesture}>
+        <Animated.View style={[styles.box, style]} />
+      </GestureDetector>
+    </GestureHandlerRootView>
+  )
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  box: { width: 120, height: 120, borderRadius: 16, backgroundColor: 'tomato' },
+})
+```
+
+To see the failure yourself, move `clamp` below `fadeFor`, and reload the app.
+
+The order matters only between worklets in the same scope. An inline
+`onUpdate` can call a helper from the bottom of the file, because the component
+renders after the whole module loads.
+
+:::tip Let ESLint find it
+
+Turn on
+[`no-use-before-define`](https://eslint.org/docs/latest/rules/no-use-before-define),
+or `@typescript-eslint/no-use-before-define` in a TypeScript project. Keep its
+`functions` option on, which is the default. A Jest pass
+[isn't proof](/testing#4-a-helper-defined-below-its-worklet).
+
+:::
+
 ## A worklet captures the whole result
 
 Reading a shared value inside a worklet captures the **root identifier**, not

@@ -1,7 +1,7 @@
 ---
 id: testing
 title: Testing
-description: Drive Impulse gestures in Jest, and know the three things the mock cannot see.
+description: Drive Impulse gestures in Jest, and know the four things the mock cannot see.
 ---
 
 # Testing
@@ -94,7 +94,7 @@ The mock **leaves out** `useAnimatedStyle`, the `Animated.*` components, and
 the animation functions, on purpose. Impulse renders none of them and starts
 no animation. If your own test needs them, add them in your own setup.
 
-## Three things the mock can't see
+## Four things the mock can't see
 
 Each of these needs a check another way. More Jest won't close any of them.
 
@@ -144,6 +144,19 @@ by behaviour. Assert them against the **config** of the gesture instead, as
 above.
 
 Any intent whose JS-thread callback fires at `onStart` inherits this.
+
+### 4. A helper defined below its worklet
+
+A worklet must come after the helpers it calls. The wrong order breaks the app
+on web and native, but a Jest test can pass. Without the Worklets Babel plugin,
+Jest sees plain functions, and JavaScript hoists those.
+
+`babel-preset-expo` adds the plugin, so a Jest setup that uses that preset can
+catch the mistake. Even then, the mock has no UI thread, so a pass doesn't prove
+that the native runtime ran your worklet. Run the screen on native and on web.
+
+[Threads and callbacks](/threads#define-a-helper-before-the-worklet-that-calls-it)
+shows the wrong order, the fix, and a lint rule that finds it.
 
 ## Pure functions
 
