@@ -4,11 +4,15 @@ All notable changes to `@rootnative/impulse` are documented here. The format fol
 
 ## [Unreleased]
 
-This section holds every change since `0.0.5`.
+This section holds every change since `0.0.6`.
+
+## [0.0.6] - 2026-12-25
+
+Impulse warns in development when a worklet calls a helper that is defined below it. No API changed.
 
 ### Added
 
-- **A development warning for a worklet helper that is `undefined`.** JavaScript doesn't hoist a worklet, so a worklet above its helper captures `undefined`, and iOS and Android throw only when the call runs. Impulse now checks `onBegin`, `onUpdate`, `onFinalize`, and the worklets they capture. It warns once and names the hook, the callback, and the helper. A call that tests the value first, such as `onChange?.()`, gives no warning.
+- **A development warning for a worklet helper that is `undefined`.** JavaScript doesn't hoist a worklet, so a worklet above its helper captures `undefined`. On iOS and Android, the call then throws on the first touch, and the app can close with no error in the Metro log. Impulse now checks `onBegin`, `onUpdate`, `onFinalize`, and the worklets they capture. It warns once, before the first touch, and names the hook, the callback, and the helper. A call that tests the value first, such as `onChange?.()`, gives no warning.
 - **The docs explain the declaration order of worklets.** The threads page shows the wrong order, the error on each platform, and the fix. The testing page says why a Jest pass doesn't prove that the order is correct.
 
 ## [0.0.5] - 2026-12-21
@@ -84,7 +88,8 @@ The first stable version. Impulse gives you one React Native hook for each gestu
 - **A relation target needs a cast** (`as unknown as GestureReference`), because RNGH types it as a ref to a component type.
 - **`useHover` and `useEdgeSwipe` aren't written.**
 
-[unreleased]: https://github.com/rootnative/impulse/compare/core@0.0.5...HEAD
+[unreleased]: https://github.com/rootnative/impulse/compare/core@0.0.6...HEAD
+[0.0.6]: https://github.com/rootnative/impulse/releases/tag/core@0.0.6
 [0.0.5]: https://github.com/rootnative/impulse/releases/tag/core@0.0.5
 [0.0.4]: https://github.com/rootnative/impulse/releases/tag/core@0.0.4
 [0.0.3]: https://github.com/rootnative/impulse/releases/tag/core@0.0.3
