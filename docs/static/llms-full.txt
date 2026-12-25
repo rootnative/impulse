@@ -3428,7 +3428,7 @@ is missing from the published tarball.
 
 # Roadmap
 
-Impulse is at `0.0.5`. This page says what exists, so nothing on this
+Impulse is at `0.0.6`. This page says what exists, so nothing on this
 site reads as a promise.
 
 ## What ships today
