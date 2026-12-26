@@ -31,6 +31,46 @@ export interface UseGesturesOptions {
   mode: ComposeMode
 }
 
+/** Unwrap a hook result, or pass a bare gesture through. */
+function memberGesture(member: GestureMember): AttachableGesture {
+  return 'gesture' in member ? member.gesture : member
+}
+
+function compose(
+  mode: ComposeMode,
+  gestures: readonly AttachableGesture[],
+): LegacyComposedGesture {
+  if (gestures.length === 0) {
+    warnOnce(
+      'compose:empty',
+      'useGestures was given an empty list. The composition recognizes ' +
+        'nothing, so the `<GestureDetector>` holding it is inert. Build the ' +
+        'list conditionally around the hook call rather than passing no ' +
+        'members.',
+    )
+  }
+
+  switch (mode) {
+    case 'race':
+      return Gesture.Race(...gestures)
+    case 'simultaneous':
+      return Gesture.Simultaneous(...gestures)
+    case 'exclusive':
+      return Gesture.Exclusive(...gestures)
+    default:
+      // Unreachable from TypeScript. Reachable from JavaScript, and a
+      // misspelled mode would otherwise compose nothing and fail as "the
+      // gesture does not work".
+      warnOnce(
+        `compose:mode:${String(mode)}`,
+        `useGestures received an unknown mode ${JSON.stringify(mode)}. ` +
+          'Falling back to `race`. Valid modes are `race`, `simultaneous`, ' +
+          'and `exclusive`.',
+      )
+      return Gesture.Race(...gestures)
+  }
+}
+
 /**
  * Compose gestures under one relation.
  *
@@ -94,44 +134,4 @@ export function useGestures(
   const gesture = useMemo(() => compose(mode, gestures), [mode, gestures])
 
   return useMemo(() => ({ gesture }), [gesture])
-}
-
-/** Unwrap a hook result, or pass a bare gesture through. */
-function memberGesture(member: GestureMember): AttachableGesture {
-  return 'gesture' in member ? member.gesture : member
-}
-
-function compose(
-  mode: ComposeMode,
-  gestures: readonly AttachableGesture[],
-): LegacyComposedGesture {
-  if (gestures.length === 0) {
-    warnOnce(
-      'compose:empty',
-      'useGestures was given an empty list. The composition recognizes ' +
-        'nothing, so the `<GestureDetector>` holding it is inert. Build the ' +
-        'list conditionally around the hook call rather than passing no ' +
-        'members.',
-    )
-  }
-
-  switch (mode) {
-    case 'race':
-      return Gesture.Race(...gestures)
-    case 'simultaneous':
-      return Gesture.Simultaneous(...gestures)
-    case 'exclusive':
-      return Gesture.Exclusive(...gestures)
-    default:
-      // Unreachable from TypeScript. Reachable from JavaScript, and a
-      // misspelled mode would otherwise compose nothing and fail as "the
-      // gesture does not work".
-      warnOnce(
-        `compose:mode:${String(mode)}`,
-        `useGestures received an unknown mode ${JSON.stringify(mode)}. ` +
-          'Falling back to `race`. Valid modes are `race`, `simultaneous`, ' +
-          'and `exclusive`.',
-      )
-      return Gesture.Race(...gestures)
-  }
 }

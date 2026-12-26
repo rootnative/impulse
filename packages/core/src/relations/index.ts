@@ -37,6 +37,55 @@ const RELATIONS = [
 ] as const satisfies ReadonlyArray<readonly [keyof ResolvedCoexistence, string]>
 
 /**
+ * Warn when one gesture is named by more than one coexistence option.
+ *
+ * RNGH applies all three relations independently and never complains, so
+ * `{ alongside: ref, deferTo: ref }` installs two contradictory rules about
+ * the same pair and the result is whatever the platform's recognizer decides.
+ * There is no reading of the three names under which that is intentional,
+ * which makes it worth reporting rather than resolving silently.
+ *
+ * The warning key names the option pair rather than the reference, because a
+ * gesture reference has no stable string form — and because the message a
+ * reader needs is the same either way.
+ */
+function warnOnConflictingRelations(
+  relations: ResolvedCoexistence,
+  hookName: string,
+): void {
+  if (!isDevBuild()) {
+    return
+  }
+
+  const namedBy = new Map<GestureReference, string[]>()
+  for (const [option] of RELATIONS) {
+    for (const reference of relations[option]) {
+      const options = namedBy.get(reference)
+      if (options) {
+        options.push(option)
+      } else {
+        namedBy.set(reference, [option])
+      }
+    }
+  }
+
+  for (const options of namedBy.values()) {
+    if (options.length > 1) {
+      const listed = options.map((option) => `\`${option}\``).join(' and ')
+      warnOnce(
+        `relations:conflict:${hookName}:${options.join('+')}`,
+        `${hookName} names the same gesture in ${listed}. Those are ` +
+          'independent relations, not a choice of one, so both are applied ' +
+          'and they contradict each other. Keep the one that describes the ' +
+          'outcome you want: `alongside` for both recognizing at once, ' +
+          '`blocks` for this gesture winning, `deferTo` for the other one ' +
+          'winning.',
+      )
+    }
+  }
+}
+
+/**
  * Apply coexistence relations to a freshly built gesture.
  *
  * Call this exactly once per gesture object, at construction. RNGH's relation
@@ -168,54 +217,5 @@ export function warnOnUnresolvableReferences(
         'component instead. With Gesture Handler 2, import `ScrollView` or ' +
         '`FlatList` from there.',
     )
-  }
-}
-
-/**
- * Warn when one gesture is named by more than one coexistence option.
- *
- * RNGH applies all three relations independently and never complains, so
- * `{ alongside: ref, deferTo: ref }` installs two contradictory rules about
- * the same pair and the result is whatever the platform's recognizer decides.
- * There is no reading of the three names under which that is intentional,
- * which makes it worth reporting rather than resolving silently.
- *
- * The warning key names the option pair rather than the reference, because a
- * gesture reference has no stable string form — and because the message a
- * reader needs is the same either way.
- */
-function warnOnConflictingRelations(
-  relations: ResolvedCoexistence,
-  hookName: string,
-): void {
-  if (!isDevBuild()) {
-    return
-  }
-
-  const namedBy = new Map<GestureReference, string[]>()
-  for (const [option] of RELATIONS) {
-    for (const reference of relations[option]) {
-      const options = namedBy.get(reference)
-      if (options) {
-        options.push(option)
-      } else {
-        namedBy.set(reference, [option])
-      }
-    }
-  }
-
-  for (const options of namedBy.values()) {
-    if (options.length > 1) {
-      const listed = options.map((option) => `\`${option}\``).join(' and ')
-      warnOnce(
-        `relations:conflict:${hookName}:${options.join('+')}`,
-        `${hookName} names the same gesture in ${listed}. Those are ` +
-          'independent relations, not a choice of one, so both are applied ' +
-          'and they contradict each other. Keep the one that describes the ' +
-          'outcome you want: `alongside` for both recognizing at once, ' +
-          '`blocks` for this gesture winning, `deferTo` for the other one ' +
-          'winning.',
-      )
-    }
   }
 }
