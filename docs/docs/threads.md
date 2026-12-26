@@ -208,9 +208,19 @@ renders after the whole module loads.
 :::tip Let ESLint find it
 
 Turn on
-[`no-use-before-define`](https://eslint.org/docs/latest/rules/no-use-before-define),
-or `@typescript-eslint/no-use-before-define` in a TypeScript project. Keep its
-`functions` option on, which is the default. A Jest pass
+[`no-use-before-define`](https://eslint.org/docs/latest/rules/no-use-before-define).
+In a TypeScript project, use the
+[typescript-eslint version](https://typescript-eslint.io/rules/no-use-before-define/)
+and turn off the core rule, because it can report correct TypeScript code:
+
+```js
+rules: {
+  'no-use-before-define': 'off',
+  '@typescript-eslint/no-use-before-define': 'error',
+}
+```
+
+Keep the `functions` option on, which is the default. A Jest pass
 [isn't proof](/testing#4-a-helper-defined-below-its-worklet).
 
 :::
