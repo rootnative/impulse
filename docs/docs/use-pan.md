@@ -124,11 +124,12 @@ movement never reaches the offset, so the pan never claims the touch and a
 vertical scroll view keeps working. On `'both'` it is a radial distance, and
 that has no such escape.
 
-:::warning The 10-point default is unmeasured
+:::note Try the 10-point default on a phone
 
-The device sweep of 2026-09-20 drove `usePan` on both platforms. It proved
-`change` and `pointers`, and it didn't test the threshold.
-`example/screens/PanScreen.tsx` is the screen for that check.
+It is the number that `useDrag` uses, and nobody has tuned it on a phone. Too
+low and a scroll view around the pan stops scrolling. Too high and the view
+feels stuck before it moves. `example/screens/PanScreen.tsx` is a screen to try
+it on.
 
 :::
 

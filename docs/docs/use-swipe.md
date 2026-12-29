@@ -85,15 +85,12 @@ that commits on speed alone goes the way the finger was moving when it lifted.
 So a short drag to the right and a fast flick back to the left is a left
 swipe.
 
-:::warning `commitSpeed` is untested, and neither number has a feel result
+:::note Tune both numbers on a phone
 
 Too low and a card leaves on a nudge. Too high and a deliberate flick does
-nothing. `commitDistance` passed the device sweep of 2026-09-19 on an Android
-emulator and an iOS simulator: a long swipe committed, and a short, slow one
-didn't. `commitSpeed` is not tested. The iOS simulator delivers about 304
-points per second, and the Android emulator stops near 690 before it merges the
-input events. A physical device is necessary.
-`example/screens/SwipeScreen.tsx` is the screen for that check.
+nothing. `commitDistance` works on a simulator and an emulator. `commitSpeed`
+isn't checked, because neither of them can make a flick that fast.
+`example/screens/SwipeScreen.tsx` is a screen to try both on.
 
 :::
 

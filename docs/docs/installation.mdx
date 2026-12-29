@@ -13,14 +13,14 @@ we checked on each platform.
 
 | Platform | Status |
 | --- | --- |
-| iOS | **Supported.** An XCUITest sweep on an iOS simulator drove every intent. No physical device ran it. |
-| Android | **Supported.** An injected-touch sweep on an Android emulator drove every intent. No physical device ran it. |
+| iOS | **Supported.** Every intent is checked on a simulator, and none on a physical device. |
+| Android | **Supported.** Every intent is checked on an emulator, and none on a physical device. |
 | Web | **Partial.** `useTap`, `useDoubleTap`, `useLongPress`, and `useDrag` work under a mouse in a desktop browser. `usePan`, `useSwipe`, `usePinch`, and `useRotate` aren't checked. No automated test covers web. |
 | macOS, Windows | **Not tested.** |
 | Electron | **Not tested.** Expo has no Electron target. |
 
-The sweeps check the mechanics only. Nobody has tested the feel of a gesture on
-any platform.
+The defaults, such as a drag threshold of 10 points, are design choices. Try them
+on a phone, and set your own value where a gesture feels wrong.
 
 For web, an Expo app also needs `react-dom` and `react-native-web`:
 

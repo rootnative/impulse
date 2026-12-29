@@ -90,15 +90,12 @@ const row = useDrag({ axis: 'x', threshold: 10, failOffset: 8 })
 `threshold` decides when the drag **wins**. `failOffset` decides when it **gives
 up**. Set it when a mostly diagonal move must go to the other gesture.
 
-:::warning The 10-point default has no feel result
+:::note Try the 10-point default on a phone
 
 Too low and a list stops scrolling. Too high and a row feels stuck before it
-moves. The device sweep of 2026-09-19 proved the mechanics on an Android
-emulator and an iOS simulator: a horizontal row inside a vertical list opens,
-and a vertical drag that starts on the row still scrolls the list. The drag also
-doesn't jump by the threshold when it activates. Only a finger on a physical
-device can tell whether 10 points feels right. `example/screens/DragScreen.tsx`
-is the screen for that check.
+moves. The default works on a simulator and an emulator, and nobody has tuned it
+on a phone. `example/screens/DragScreen.tsx` is a screen to try it on. The drag
+doesn't jump by the threshold when it activates.
 
 :::
 

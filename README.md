@@ -48,7 +48,7 @@
 > **Status:** `0.0.6`. Eight intent hooks ship, with
 > composition and coexistence. `useHover` and `useEdgeSwipe` are not written
 > yet. Every intent was checked on an iOS simulator and an Android emulator.
-> Nobody has tested the feel of a gesture yet.
+> Nobody has tuned the defaults on a phone yet.
 
 ## ✨ Features
 
@@ -302,8 +302,8 @@ as deprecated, and it still runs it. A gesture from the RNGH 3 hook API
 ## 🗺️ Roadmap
 
 `useHover`, `useEdgeSwipe`, and an optional bridge to `@rootnative/inertia`
-aren't written yet. The [roadmap](https://rootnative.org/impulse/roadmap/) has
-each milestone and its gate.
+aren't written yet. The [roadmap](https://rootnative.org/impulse/roadmap/) lists
+what ships, what is designed, and the known gaps.
 
 ## 🤖 Docs for AI agents
 

@@ -12,7 +12,7 @@
 
 Declarative gestures for React Native, built on [Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/) (RNGH). You write a gesture as an intent, not as a builder chain.
 
-> **Status:** `0.0.6`. Today the package ships the composition and coexistence core (`useGestures`, `useRawGesture`, and the `alongside` / `blocks` / `deferTo` options), eight intent hooks (**`useTap`, `useDoubleTap`, `useLongPress`, `useDrag`, `usePan`, `useSwipe`, `usePinch`, and `useRotate`**), and the `@rootnative/impulse/gesture-handler` interop subpath. `useHover` and `useEdgeSwipe` are **not implemented**. A device sweep on 2026-09-19 measured the activation criteria that a scripted touch can reach. Nobody has tested how a gesture feels. See the [CHANGELOG](https://github.com/rootnative/impulse/blob/main/packages/core/CHANGELOG.md).
+> **Status:** `0.0.6`. Today the package ships the composition and coexistence core (`useGestures`, `useRawGesture`, and the `alongside` / `blocks` / `deferTo` options), eight intent hooks (**`useTap`, `useDoubleTap`, `useLongPress`, `useDrag`, `usePan`, `useSwipe`, `usePinch`, and `useRotate`**), and the `@rootnative/impulse/gesture-handler` interop subpath. `useHover` and `useEdgeSwipe` are **not implemented**. Nobody has tuned the defaults on a phone yet. See the [CHANGELOG](https://github.com/rootnative/impulse/blob/main/packages/core/CHANGELOG.md).
 
 ## Install
 
@@ -24,7 +24,7 @@ In an Expo app, `npx expo install` picks the peer versions that match your SDK, 
 
 **Peer dependencies:** `react ~19.2.3 || >=19.3.0 <20.0.0`, `react-native ~0.86.0 || ~0.88.0 || ~0.89.0`, `react-native-gesture-handler ~2.32.0 || >=3.3.0 <4.0.0`, `react-native-reanimated ~4.5.0 || ~4.7.0 || ~4.8.0`, `react-native-worklets ~0.10.0 || ~0.13.0 || ~0.14.0`. These are the versions of Expo SDK 57, 58 and 59.
 
-**Platforms:** iOS and Android are supported. An iOS simulator and an Android emulator drove every intent, and no physical device ran them. Web is partial: `useTap`, `useDoubleTap`, `useLongPress`, and `useDrag` work under a mouse in a desktop browser, and the other four intents aren't checked. Web needs `react-dom` and `react-native-web`. Electron, macOS, and Windows are not tested. See [Platforms](https://rootnative.org/impulse/installation/#platforms).
+**Platforms:** iOS and Android are supported. Every intent is checked on a simulator and an emulator, and none on a physical device. Web is partial: `useTap`, `useDoubleTap`, `useLongPress`, and `useDrag` work under a mouse in a desktop browser, and the other four intents aren't checked. Web needs `react-dom` and `react-native-web`. Electron, macOS, and Windows are not tested. See [Platforms](https://rootnative.org/impulse/installation/#platforms).
 
 Wrap your app in `<GestureHandlerRootView>`. Without it a gesture never fires. In development on iOS and Android, RNGH 3 throws an error that names the root view. On web and in a release build, nothing happens and nothing logs.
 
@@ -81,8 +81,6 @@ The payload is shaped by intent, not passed through: `{ x, y, absolute: { x, y }
 | `maxDuration` | `500` ms | RNGH's own default. Impulse restates it, so an RNGH release can't move it. |
 | `maxDistance` | `10` points | **Not** RNGH's behaviour. RNGH leaves the slop to the platform, so one operating system accepts a tap and the other rejects the same tap. |
 | `pointers` | `1` | Raise it for a two-finger tap. |
-
-The device sweep of 2026-09-19 didn't test either default.
 
 **Accessibility.** A tap gesture is invisible to a screen reader and unreachable from a keyboard, and this hook doesn't fix that. Whatever the tap does must be reachable another way: the same action on a `<Pressable>`, or `accessibilityActions` on the view. A tap-only control is a bug, not a trade-off.
 
@@ -343,8 +341,7 @@ Two intent hooks: `useHover` and `useEdgeSwipe`. Their design is locked, and nei
 
 Three further limits today:
 
-- **Most activation-criteria defaults are still design intentions.** A device sweep on 2026-09-19 drove every intent on Android or iOS and measured what a scripted touch can measure: the library honours `useDrag`'s `bounds` and `elastic`, `usePinch`'s and `useRotate`'s `min` and `max`, `useLongPress`'s `minDuration`, and `useSwipe`'s `commitDistance` exactly. That the library obeys a number is not evidence that the number is right. Only a hand reports that. A deliberate double tap still registers at `maxDelay: 250` on both platforms, so the 500ms default is the one most likely to move. Three numbers stay unmeasured, because no instrument here can produce them: `useTap`'s and `useDoubleTap`'s `maxDistance`, the shared 10-point `threshold`, and `useSwipe`'s `commitSpeed`.
-
+- **The defaults are design choices.** Nobody has tuned them on a phone. `maxDelay` of `useDoubleTap` is the one to try first: a deliberate double tap still registers at 250 ms, and a single tap on the same view then reports sooner. `commitSpeed` of `useSwipe` isn't checked, because neither a simulator nor an emulator can make a flick that fast.
 - **`useGestures` doesn't take coexistence options.** RNGH's three relations are methods on a single gesture, and a composed gesture doesn't have them. Set them on the member hooks instead.
 - **No warning of its own when `<GestureHandlerRootView>` is missing.** In development on iOS and Android, RNGH 3 throws. On web and in a release build the absence is silent: the gesture never fires. RNGH doesn't export the context that would let Impulse detect it.
 

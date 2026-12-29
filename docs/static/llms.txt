@@ -4,9 +4,8 @@
 > (react-native-gesture-handler). One hook per intent. Hooks return shared values
 > and a gesture. Impulse starts no animation and ships no components.
 
-Status: 0.0.6. Eight intents ship. A device sweep on an Android
-emulator and an iOS simulator drove every intent. It proves mechanics, not
-feel, so every default below is still a design intention.
+Status: 0.0.6. Eight intents ship. The defaults below are design
+choices, and nobody has tuned them on a phone yet.
 
 Docs: https://rootnative.org/impulse/
 Full: https://rootnative.org/impulse/llms-full.txt
@@ -14,8 +13,8 @@ Source: https://github.com/rootnative/impulse
 
 ## Install
 
-Platforms: iOS and Android supported (every intent driven on a simulator
-and an emulator, no physical device). Web partial: useTap,
+Platforms: iOS and Android supported (every intent checked on a simulator
+and an emulator, none on a physical device). Web partial: useTap,
 useDoubleTap, useLongPress, useDrag checked under a mouse in a desktop
 browser; usePan, useSwipe, usePinch, useRotate not checked; no automated web
 test. Web needs react-dom and react-native-web. Electron, macOS, Windows: not
@@ -149,9 +148,9 @@ useSwipe: directions all four, threshold 10pt, commitDistance 80pt,
 usePinch: initial 1, unbounded, no activation criteria
 useRotate: initial 0, unbounded, no activation criteria
 
-No default has a feel result. The device sweep proved that the drag
-threshold, commitDistance, and maxDelay at 500ms and 250ms work. commitSpeed
-is not tested, because neither harness can make a swipe that fast.
+Try the defaults on a phone. The drag threshold, commitDistance, and maxDelay
+at 500ms and 250ms work on a simulator and an emulator. commitSpeed isn't
+checked, because neither of them can make a swipe that fast.
 
 ## isActive does not mean the same thing in every hook
 

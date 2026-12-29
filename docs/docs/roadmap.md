@@ -31,54 +31,14 @@ site reads as a promise.
 
 `useHover` · `useEdgeSwipe`
 
-## Milestones
+## The Inertia bridge
 
-### 1 — The composition and coexistence core
-
-The hard part, built first, because every intent depends on it.
-
-**The code is complete. The mechanical half of the gate passes. The feel half
-has no result.**
-
-> _Gate:_ a horizontal `useDrag` inside a vertical `ScrollView` works on iOS and
-> Android hardware, and a `useTap` / `useDoubleTap` race resolves correctly.
-> Checked on a device, not in Jest.
-
-**A device sweep ran on 2026-09-19 and 2026-09-20**, on an Android emulator
-with injected touches and on an iOS simulator with XCUITest. Both checks passed
-on both platforms:
-
-- A horizontal `useDrag` row opens to exactly its target of 120 points. A
-  vertical drag that starts on a row scrolls the list, with no relation
-  declared.
-- The race resolves. Below `maxDelay`, two taps gave one double tap and no
-  single tap. Above it, two taps gave two single taps and no double tap.
-
-**The sweep doesn't measure feel**, and no physical device ran it. So each
-activation-criteria default on this site is still a design intention, and
-each page says what the sweep proved and what it didn't.
-
-### 2 — The intent set
-
-Eight of ten intents exist. Each one needs a screen, a docs page, and a device
-pass. The device sweep drove all eight on at least one platform. None of them
-has a feel result.
-
-- **Written, tested, documented, and on a screen:** `useTap`, `useDoubleTap`,
-  `useLongPress`, `useDrag`, `usePan`, `useSwipe`, `usePinch`, `useRotate`.
-- **Designed only:** `useHover`, `useEdgeSwipe`.
-
-### 3 — The Inertia bridge
-
-`@rootnative/impulse/inertia` adapts a release payload into the release
-transitions of [`@rootnative/inertia`](https://rootnative.org/inertia/).
+`@rootnative/impulse/inertia` isn't written yet. It will adapt a release payload
+into the release transitions of
+[`@rootnative/inertia`](https://rootnative.org/inertia/).
 
 It will be an **optional** subpath. Impulse will never require an animation
 library. That is the reason it is a separate package.
-
-> _Gate:_ a swipe-to-dismiss row and a pinch-to-zoom viewer built from Impulse
-> plus Inertia, with no RNGH or Reanimated import in the consumer
-> code.
 
 ## Known gaps
 
@@ -104,14 +64,12 @@ The gaps you can hit:
 - **`useLongPress`'s `maxDistance` cancels an active press on web**, against
   RNGH's own documented contract. Hold-then-drag doesn't work there at the
   default.
-- **No activation default has a feel result.** The device sweep proved that
-  some defaults work: the drag threshold, `useSwipe`'s `commitDistance` of 80
-  points, and `maxDelay` at 500 ms and 250 ms. It didn't prove that any of
-  them feels right. `useSwipe`'s `commitSpeed` of 800 points per second is not
-  tested, because neither harness can make a swipe that is short enough and
-  fast enough. `usePinch` and `useRotate` add no default, because neither RNGH
-  recognizer exposes a threshold. So their coexistence rests on a relation
-  alone.
+- **The defaults aren't tuned on a phone.** They are design choices. The drag
+  threshold, `useSwipe`'s `commitDistance` and `useDoubleTap`'s `maxDelay` work
+  on a simulator and an emulator. `useSwipe`'s `commitSpeed` of 800 points per
+  second isn't checked, because neither of them can make a flick that fast.
+- **`usePinch` and `useRotate` have no threshold.** Neither RNGH recognizer
+  exposes one. So their coexistence rests on a relation alone.
 - **`usePinch`'s `elastic` has no recommended value.** `useDrag` defaults it to
   `0` and the example screen invented `0.35`. Impulse also computes the
   resistance on the scale, not on its logarithm. So a pull below `min` resists

@@ -33,8 +33,7 @@ const DEFAULT_MAX_DURATION = 500
  * and rejected on the other. A fixed number is the behaviour a consumer can
  * reason about. 10 points is roughly a finger's own jitter while pressing.
  *
- * **This number is a design intention, not a measurement.** The device sweep
- * of 2026-09-19 did not test it. See Known gaps in docs/docs/roadmap.md.
+ * This number is a design choice, and nobody has tuned it on a phone.
  */
 const DEFAULT_MAX_DISTANCE = 10
 
@@ -154,7 +153,8 @@ export type UseTapResult = IntentResult<LegacyTapGesture>
  * **Activation criteria.** `maxDuration` defaults to 500ms and `maxDistance`
  * to 10 points. The distance default is Impulse's, not RNGH's: RNGH defers to
  * the platform there, so the same tap is accepted on one operating system and
- * rejected on the other. The device sweep did not test either default.
+ * rejected on the other. Nobody has tuned either default
+ * on a phone.
  *
  * **Pairing with a double tap.** A single tap and a double tap on one view is
  * a composition, not an option — and the mode is `exclusive`, with the double

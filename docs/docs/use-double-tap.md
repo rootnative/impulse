@@ -102,22 +102,15 @@ difference nobody asked for. A move of that value moves both.
 
 :::warning `maxDelay: 500` is probably too generous
 
-It is RNGH's number. The platforms themselves use something closer to 250–300 ms.
-Impulse restates the upstream default instead of inventing a different
-unmeasured guess.
+It is RNGH's number, and Impulse restates it. The platforms themselves use
+something closer to 250–300 ms.
 
-The device sweep of 2026-09-19 measured the boundary on an Android emulator.
-Two taps closer together than `maxDelay` gave one double tap and no single tap.
-Two taps further apart gave two single taps and no double tap. **A deliberate
-double tap still registered at 250 ms**, on the emulator and on an iOS
-simulator. The single-tap latency on the emulator was about 610 ms at 500 and
-about 375 ms at 250.
+When a single tap shares the view, it waits for `maxDelay` before it reports. On
+an Android emulator that took about 610 ms at 500, and about 375 ms at 250. A
+deliberate double tap still registered at 250.
 
-The emulator moved both boundaries about 110 ms past the `maxDelay` value. A
-physical device must check that number. Whether the latency feels acceptable
-is still unmeasured. `example/screens/DoubleTapScreen.tsx` switches between
-500 and 250, so you can feel the trade between single-tap latency and
-double-tap tolerance.
+Try your value on a phone. `example/screens/DoubleTapScreen.tsx` switches
+between 500 and 250.
 
 :::
 

@@ -106,13 +106,10 @@ platform, so one operating system accepts a tap and the other rejects the same
 tap. You can reason about a fixed number. 10 points is about the jitter of a
 finger while it presses.
 
-:::warning Neither default is measured
+:::note Both defaults are design choices
 
-The device sweep of 2026-09-19 didn't test either value. It tested the race
-between a tap and a double tap, and that race passed on both platforms. See
-[`useDoubleTap`](/use-double-tap). Both defaults are design intentions.
-`useDoubleTap` shares `maxDistance` on purpose, so a move of that value moves
-both.
+Nobody has tuned them on a phone. [`useDoubleTap`](/use-double-tap) has the same
+`maxDistance`, so both hooks accept the same movement on one view.
 
 :::
 
