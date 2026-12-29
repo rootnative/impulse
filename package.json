@@ -5,7 +5,7 @@
   "description": "Workspace root for @rootnative/impulse \u2014 a declarative gesture library for React Native, built on react-native-gesture-handler.",
   "packageManager": "pnpm@10.33.0",
   "engines": {
-    "node": ">=20",
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0",
     "pnpm": ">=10"
   },
   "scripts": {

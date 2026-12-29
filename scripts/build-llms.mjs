@@ -38,8 +38,8 @@ const staticDir = join(docsDir, 'static')
 const corePkgDir = join(repoRoot, 'packages', 'core')
 
 // Page order comes from docs/sidebars.ts, so the rendered site and this file
-// cannot drift. The sidebar is TypeScript and this repo supports Node 20, so
-// it is read as text rather than imported. Every quoted string that is not a
+// cannot drift. The sidebar is TypeScript, and Node 22.13 cannot import it
+// without a flag, so it is read as text. Every quoted string that is not a
 // `type`, `label`, or import specifier is a doc id.
 const sidebarsPath = join(docsDir, 'sidebars.ts')
 
