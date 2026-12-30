@@ -93,6 +93,10 @@
   --ifm-color-primary-lighter: #d7c9f0;
   --ifm-color-primary-lightest: #f0e9fa;
 
+  /* The search plugin paints the selected result with the primary colour
+     and writes white text on it. White on the dark primary is 2.25 to 1. */
+  --search-local-hit-active-color: #0a0a0a;
+
   --ifm-background-color: var(--impulse-canvas-dark);
   --ifm-background-surface-color: #13101d;
 
