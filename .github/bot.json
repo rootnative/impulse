@@ -1,5 +1,12 @@
 {
   "issue": {
     "version": { "package": "@rootnative/impulse" }
+  },
+  "pr": {
+    "template": { "optional": ["Proof"] },
+    "assignee": { "since": "2027-01-03" },
+    "proof": {
+      "paths": ["packages/*/src/**", "example/**/*.tsx"]
+    }
   }
 }
